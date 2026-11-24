@@ -27,6 +27,13 @@ export interface AchievementContext {
   choiceCorrect?: number
   /** Số lượt luyện chuyên sâu (họ từ / đồng nghĩa / collocation) đúng. */
   drillCorrect?: number
+  /* ---- Câu & đoạn văn / ghi chú (tùy chọn) ---- */
+  /** Số câu nghe – chép chính tả đúng (≥ 90%). */
+  dictationCorrect?: number
+  /** Số đoạn văn đã đọc hiểu xong. */
+  readingDone?: number
+  /** Số ghi chú. */
+  notes?: number
 }
 
 export interface Achievement {
@@ -57,7 +64,10 @@ export const ACHIEVEMENTS: readonly Achievement[] = [
   { id: 'exam-500', name: 'Sẵn sàng vào phòng thi', emoji: '🎓', desc: 'Học 500 từ luyện thi.', check: (c) => (c.examLearned ?? 0) >= 500 },
   { id: 'exam-topic', name: 'Chinh phục chủ đề thi', emoji: '🗂️', desc: 'Thuộc hết một chủ đề luyện thi.', check: (c) => (c.completedExamTopics ?? 0) >= 1 },
   { id: 'choice-100', name: 'Part 5 không ngán', emoji: '✅', desc: 'Trả lời đúng 100 câu trắc nghiệm.', check: (c) => (c.choiceCorrect ?? 0) >= 100 },
-  { id: 'drill-50', name: 'Bậc thầy biến hóa', emoji: '🧬', desc: 'Đúng 50 lượt luyện họ từ / đồng nghĩa / collocation.', check: (c) => (c.drillCorrect ?? 0) >= 50 }
+  { id: 'drill-50', name: 'Bậc thầy biến hóa', emoji: '🧬', desc: 'Đúng 50 lượt luyện họ từ / đồng nghĩa / collocation.', check: (c) => (c.drillCorrect ?? 0) >= 50 },
+  { id: 'dictation-50', name: 'Đôi tai tinh tường', emoji: '🎧', desc: 'Nghe – chép đúng 50 câu.', check: (c) => (c.dictationCorrect ?? 0) >= 50 },
+  { id: 'reading-10', name: 'Mọt sách', emoji: '📖', desc: 'Đọc hiểu xong 10 đoạn văn.', check: (c) => (c.readingDone ?? 0) >= 10 },
+  { id: 'notes-10', name: 'Sổ tay chăm chỉ', emoji: '🗒️', desc: 'Có 10 ghi chú trong sổ tay.', check: (c) => (c.notes ?? 0) >= 10 }
 ]
 
 /** Huy hiệu đã mở: id → thời điểm mở. */

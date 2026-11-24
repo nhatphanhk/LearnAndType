@@ -33,3 +33,13 @@ describe('packEntities', () => {
     expect(cefrBreakdown(words)).toMatchObject({ B2: 2, C1: 1, '?': 0 })
   })
 })
+
+describe('định nghĩa tiếng Anh trong gói', () => {
+  it('PackWord.definition → Word.definitionEn', () => {
+    const p = samplePack()
+    p.topics[0].words[0] = { ...p.topics[0].words[0], definition: '  a list of things to discuss  ' }
+    const { words } = packEntities(p)
+    expect(words[0].definitionEn).toBe('a list of things to discuss')
+    expect(words[1].definitionEn).toBeUndefined()
+  })
+})

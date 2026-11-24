@@ -23,6 +23,8 @@ export interface PackWord {
   emoji?: string
   example?: string
   exampleVi?: string
+  /** Định nghĩa tiếng Anh (→ Word.definitionEn). */
+  definition?: string
   cefr?: string
   tags?: string[]
   synonyms?: string[]
@@ -149,6 +151,7 @@ export function packEntities(
       const synonyms = strList(w.synonyms)
       const collocations = strList(w.collocations)
       const family = strList(w.family)
+      const definitionEn = isStr(w.definition) ? w.definition.trim() : ''
       byId.set(id, {
         id,
         topicId,
@@ -159,6 +162,7 @@ export function packEntities(
         emoji: isStr(w.emoji) ? w.emoji.trim() : '',
         example: isStr(w.example) ? w.example.trim() : '',
         exampleVi: isStr(w.exampleVi) ? w.exampleVi.trim() : '',
+        ...(definitionEn ? { definitionEn } : {}),
         isBuiltIn: true,
         createdAt: createdAt + n++,
         packId: pack.id,

@@ -7,6 +7,10 @@ import { isPackFile, packEntities, type PackExam, type PackFile } from '@/core/p
 import type {
   Attempt,
   Cefr,
+  Note,
+  TextAttempt,
+  TextItem,
+  TextProgress,
   PracticeMode,
   Session,
   SessionKind,
@@ -315,11 +319,13 @@ export async function deleteTopic(id: string): Promise<void> {
 /* ------------------------------------ Từ ------------------------------------ */
 
 export type WordInput = Pick<Word, 'word' | 'meaningVi' | 'ipa' | 'partOfSpeech' | 'emoji' | 'example' | 'exampleVi'> & {
+  definitionEn?: string
   imageUrl?: string
 }
 
 function cleanWord(input: WordInput): WordInput {
   const imageUrl = input.imageUrl?.trim()
+  const definitionEn = input.definitionEn?.trim()
   return {
     word: input.word.trim().replace(/\s+/g, ' '),
     meaningVi: input.meaningVi.trim(),
@@ -328,6 +334,7 @@ function cleanWord(input: WordInput): WordInput {
     emoji: input.emoji.trim(),
     example: input.example.trim(),
     exampleVi: input.exampleVi.trim(),
+    definitionEn: definitionEn || undefined,
     imageUrl: imageUrl || undefined
   }
 }
@@ -561,7 +568,7 @@ export async function moveWords(
         }
         // Gộp vào từ đã có ở đích: chỉ điền ô đang trống
         const patch: Partial<Word> = {}
-        for (const k of ['meaningVi', 'ipa', 'partOfSpeech', 'emoji', 'example', 'exampleVi', 'imageUrl'] as const) {
+        for (const k of ['meaningVi', 'ipa', 'partOfSpeech', 'emoji', 'example', 'exampleVi', 'definitionEn', 'imageUrl'] as const) {
           if (!dup[k] && w[k]) patch[k] = w[k]
         }
         let imageKept = false
@@ -596,6 +603,11 @@ export interface BackupFile {
   progress: WordProgress[]
   sessions: Session[]
   attempts: Attempt[]
+  /* Từ bản có Câu & đoạn văn / Ghi chú (file cũ không có các mục này). */
+  texts?: TextItem[]
+  textProgress?: TextProgress[]
+  textAttempts?: TextAttempt[]
+  notes?: Note[]
 }
 
 async function blobToDataUrl(blob: Blob): Promise<string> {
@@ -613,6 +625,12 @@ async function dataUrlToBlob(dataUrl: string): Promise<Blob> {
 }
 
 export async function exportBackup(now = Date.now()): Promise<BackupFile> {
+  const [texts, textProgress, textAttempts, notes] = await Promise.all([
+    db.texts.filter((t) => !t.isBuiltIn).toArray(),
+    db.textProgress.toArray(),
+    db.textAttempts.toArray(),
+    db.notes.toArray()
+  ])
   const [topics, words, images, progress, sessions, attempts] = await Promise.all([
     db.topics.filter((t) => !t.isBuiltIn).toArray(),
     db.words.filter((w) => !w.isBuiltIn).toArray(),
@@ -630,7 +648,11 @@ export async function exportBackup(now = Date.now()): Promise<BackupFile> {
     images: await Promise.all(images.map(async (i) => ({ id: i.id, mime: i.mime, dataUrl: await blobToDataUrl(i.blob) }))),
     progress,
     sessions,
-    attempts
+    attempts,
+    texts,
+    textProgress,
+    textAttempts,
+    notes
   }
 }
 
@@ -650,7 +672,10 @@ export async function importBackup(backup: BackupFile): Promise<void> {
   const images: StoredImage[] = await Promise.all(
     backup.images.map(async (i) => ({ id: i.id, mime: i.mime, blob: await dataUrlToBlob(i.dataUrl) }))
   )
-  await db.transaction('rw', [db.topics, db.words, db.images, db.progress, db.sessions, db.attempts], async () => {
+  await db.transaction(
+    'rw',
+    [db.topics, db.words, db.images, db.progress, db.sessions, db.attempts, db.texts, db.textProgress, db.textAttempts, db.notes],
+    async () => {
     await db.topics.filter((t) => !t.isBuiltIn).delete()
     await db.words.filter((w) => !w.isBuiltIn).delete()
     await Promise.all([db.images.clear(), db.progress.clear(), db.sessions.clear(), db.attempts.clear()])
@@ -662,12 +687,36 @@ export async function importBackup(backup: BackupFile): Promise<void> {
     await db.progress.bulkPut(backup.progress.filter((p) => wordIds.has(p.wordId)))
     await db.sessions.bulkPut(backup.sessions)
     await db.attempts.bulkPut(backup.attempts)
+    // Câu & đoạn văn + ghi chú: chỉ thay khi file sao lưu có các mục này
+    if (backup.texts) {
+      await db.texts.filter((t) => !t.isBuiltIn).delete()
+      await db.texts.bulkPut(backup.texts.map((t) => ({ ...t, isBuiltIn: false })))
+    }
+    if (backup.textProgress) {
+      await db.textProgress.clear()
+      const textIds = new Set(await db.texts.toCollection().primaryKeys())
+      await db.textProgress.bulkPut(backup.textProgress.filter((p) => textIds.has(p.textId)))
+    }
+    if (backup.textAttempts) {
+      await db.textAttempts.clear()
+      await db.textAttempts.bulkPut(backup.textAttempts)
+    }
+    if (backup.notes) {
+      await db.notes.clear()
+      await db.notes.bulkPut(backup.notes)
+    }
   })
 }
 
 export async function resetProgress(): Promise<void> {
-  await db.transaction('rw', [db.progress, db.sessions, db.attempts], async () => {
-    await Promise.all([db.progress.clear(), db.sessions.clear(), db.attempts.clear()])
+  await db.transaction('rw', [db.progress, db.sessions, db.attempts, db.textProgress, db.textAttempts], async () => {
+    await Promise.all([
+      db.progress.clear(),
+      db.sessions.clear(),
+      db.attempts.clear(),
+      db.textProgress.clear(),
+      db.textAttempts.clear()
+    ])
   })
 }
 

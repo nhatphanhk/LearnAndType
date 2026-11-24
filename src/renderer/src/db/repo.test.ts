@@ -33,11 +33,11 @@ beforeEach(async () => {
 })
 
 describe('ensureSeed', () => {
-  it('nạp 12 chủ đề có sẵn và chạy lại không nhân đôi', async () => {
+  it('nạp 18 chủ đề có sẵn và chạy lại không nhân đôi', async () => {
     await ensureSeed(NOW)
     await ensureSeed(NOW)
-    expect(await db.topics.count()).toBe(12)
-    expect(await db.words.count()).toBe(240)
+    expect(await db.topics.count()).toBe(18)
+    expect(await db.words.count()).toBe(360)
   })
 })
 
@@ -281,7 +281,7 @@ describe('sao lưu / khôi phục', () => {
     expect(await db.progress.get('food:rice')).toBeDefined()
     expect(await db.sessions.count()).toBe(1)
     expect(await db.images.count()).toBe(1)
-    expect(await db.topics.count()).toBe(13)
+    expect(await db.topics.count()).toBe(19)
   })
 })
 
@@ -364,13 +364,13 @@ describe('gói luyện thi', () => {
     expect(r).toMatchObject({ topics: 2, words: 3, removed: 0, skipped: 1 })
     await installPack(samplePack(), NOW)
     expect(await db.words.where('packId').equals('toeic').count()).toBe(3)
-    expect(await db.topics.count()).toBe(14)
-    expect(await db.words.count()).toBe(243)
+    expect(await db.topics.count()).toBe(20)
+    expect(await db.words.count()).toBe(363)
     expect(await installedPacks()).toMatchObject({ toeic: { version: 1, name: 'TOEIC' } })
     // ensureSeed (VD khi tăng BUILTIN_VERSION) không xóa từ của gói
     await db.meta.delete('seedVersion')
     await ensureSeed(NOW)
-    expect(await db.words.count()).toBe(243)
+    expect(await db.words.count()).toBe(363)
     // Tìm theo nhãn / CEFR (index v2)
     expect(await db.words.where('tags').equals('barrons').count()).toBe(1)
     expect(await db.words.where('cefr').equals('B2').count()).toBe(2)

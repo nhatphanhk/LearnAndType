@@ -1,6 +1,9 @@
 import { Rating, State, createEmptyCard, fsrs, type Card, type Grade } from 'ts-fsrs'
 import type { PracticeMode, SrsAlgorithm, WordProgress, WordStatus } from '@/types'
 
+/** Các trường lịch ôn dùng chung cho từ vựng và bài đọc. */
+export type SrsFields = Omit<WordProgress, 'wordId' | 'topicId'>
+
 export const DAY_MS = 24 * 60 * 60 * 1000
 
 /** Khoảng ôn (ngày) theo hộp Leitner. Hộp 0 = chưa học. */
@@ -42,7 +45,7 @@ export function newProgress(wordId: string, topicId: string, now: number): WordP
   }
 }
 
-export function isDue(p: WordProgress | undefined, now: number): boolean {
+export function isDue(p: SrsFields | undefined, now: number): boolean {
   return !!p && p.box > 0 && p.nextReviewAt <= now
 }
 
@@ -70,7 +73,7 @@ export interface ReviewResult {
   demoted: boolean
 }
 
-function withBox(p: WordProgress, box: number, now: number): WordProgress {
+function withBox<T extends SrsFields>(p: T, box: number, now: number): T {
   const status = statusForBox(box)
   return {
     ...p,
@@ -172,7 +175,7 @@ export function boxForInterval(days: number): number {
 }
 
 /** Thẻ FSRS tương ứng tiến độ. Từ chưa có dữ liệu FSRS thì suy ra từ hộp Leitner hiện tại. */
-export function toCard(p: WordProgress, now: number): Card {
+export function toCard(p: SrsFields, now: number): Card {
   if (p.stability !== undefined && p.difficulty !== undefined) {
     return {
       due: new Date(p.nextReviewAt),
@@ -204,7 +207,7 @@ export function toCard(p: WordProgress, now: number): Card {
   }
 }
 
-function withFsrs(p: WordProgress, prev: WordProgress, grade: Grade, now: number): WordProgress {
+function withFsrs<T extends SrsFields>(p: T, prev: SrsFields, grade: Grade, now: number): T {
   const { card } = scheduler.next(toCard(prev, now), new Date(now), grade)
   const days = Math.max(1, Math.round(card.scheduled_days))
   const box = boxForInterval(days)
@@ -223,4 +226,45 @@ function withFsrs(p: WordProgress, prev: WordProgress, grade: Grade, now: number
     scheduledDays: days,
     lastReviewAt: now
   }
+}
+
+/* ------------------------- Chấm theo điểm (bài đọc…) ------------------------- */
+
+export interface GradeResult<T> {
+  progress: T
+  learned: boolean
+  promoted: boolean
+}
+
+/** Tiến độ trống cho một mục chưa học (dùng cho bài đọc). */
+export function emptySrs(now: number): SrsFields {
+  return { box: 0, status: 'new', correct: 0, wrong: 0, lastSeenAt: now, nextReviewAt: now, firstLearnedAt: null, masteredAt: null }
+}
+
+/**
+ * Cập nhật lịch ôn bằng một điểm đã chấm sẵn (Again/Hard/Good/Easy) — cho câu & đoạn văn.
+ * Lần đầu: coi như học mới và lên lịch ngay theo điểm. Về sau: chỉ đổi lịch khi đã đến hạn
+ * (chống học dồn), riêng điểm Again luôn đưa về ôn sớm.
+ */
+export function applyGrade<T extends SrsFields>(prev: T, grade: Grade, now: number, algorithm: SrsAlgorithm = 'fsrs'): GradeResult<T> {
+  let p: T = { ...prev, lastSeenAt: now }
+  const wasNew = prev.box <= 0
+  const failed = grade === Rating.Again
+  if (failed) p.wrong += 1
+  else p.correct += 1
+  if (wasNew) p.firstLearnedAt = p.firstLearnedAt ?? now
+  if (!wasNew && !failed && !isDue(prev, now)) return { progress: p, learned: false, promoted: false }
+  if (algorithm === 'fsrs') {
+    p = withFsrs(p, wasNew ? emptySrs(now) : prev, grade, now)
+  } else {
+    p = withBox(p, failed || wasNew ? 1 : Math.min(MAX_BOX, prev.box + 1), now)
+  }
+  return { progress: p, learned: wasNew, promoted: !wasNew && p.box > prev.box }
+}
+
+/** Điểm FSRS theo độ chính xác (%) của một bài chép/gõ. */
+export function gradeForAccuracy(accuracy: number, hinted = false): Grade {
+  if (accuracy < 85) return Rating.Again
+  if (accuracy < 98 || hinted) return Rating.Hard
+  return accuracy >= 100 ? Rating.Easy : Rating.Good
 }

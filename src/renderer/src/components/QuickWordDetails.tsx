@@ -229,7 +229,8 @@ export default function QuickWordDetails(props: QuickWordDetailsProps): ReactNod
 
 function Overview({ info, dict, ai, onLookup }: QuickWordDetailsProps): ReactNode {
   const firstDefs = dict?.senses.flatMap((s) => s.definitions.slice(0, 1).map((d) => ({ pos: s.pos, ...d }))).slice(0, 3) ?? []
-  const hasAny = info.examples.length || firstDefs.length || info.synonyms.length || info.collocations.length || ai
+  const packDef = info.definition && !firstDefs.some((d) => d.definition === info.definition) ? info.definition : ''
+  const hasAny = info.examples.length || firstDefs.length || packDef || info.synonyms.length || info.collocations.length || ai
   if (!hasAny) return <Empty>Chưa có thêm thông tin. Bạn có thể nhờ 🤖 AI giải thích.</Empty>
   return (
     <>
@@ -238,9 +239,10 @@ function Overview({ info, dict, ai, onLookup }: QuickWordDetailsProps): ReactNod
           <p className="text-sm">{ai.senses.map((s) => s.meaningVi).join(' · ')}</p>
         </Section>
       )}
-      {firstDefs.length > 0 && (
+      {(firstDefs.length > 0 || packDef) && (
         <Section title="Định nghĩa (tiếng Anh)">
           <ul className="space-y-1 text-sm">
+            {packDef && <li className="font-medium">{packDef}</li>}
             {firstDefs.map((d) => (
               <li key={d.definition}>
                 {d.pos && <span className="mr-1 text-xs text-slate-500">({d.pos})</span>}

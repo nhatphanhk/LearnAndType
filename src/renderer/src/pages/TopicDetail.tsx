@@ -2,6 +2,9 @@ import { useMemo, useState, type ReactNode } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { canCloze, pickWordsForKind } from '@/core/queue'
 import { canDrill } from '@/core/drill'
+import { hasDefinition } from '@/core/definitions'
+import { EMPTY_FILTER, applyWordFilter, isFilterActive, type WordFilter } from '@/core/wordFilter'
+import { WordFilterBar } from '@/components/WordFilterBar'
 import { isDue } from '@/core/srs'
 import { topicProgress } from '@/core/stats'
 import { useNow, useProgressMap, useTopic, useWords } from '@/hooks/useData'
@@ -13,9 +16,10 @@ import { Badge, Button, Card, EmptyState, ProgressBar, StatTile, cx } from '@/co
 import { KIND_INFO, formatDue, posLabel, statusBadge } from '@/labels'
 import { launchSession } from '@/launch'
 import { db } from '@/db/schema'
+import { useLiveQuery } from 'dexie-react-hooks'
+import { linkKey } from '@/core/notes'
+import { useNoteLinkHandler } from '@/components/NoteLinks'
 import type { SessionKind } from '@/types'
-
-type Filter = 'all' | 'new' | 'learning' | 'mastered' | 'due'
 
 export default function TopicDetail(): ReactNode {
   const { id } = useParams()
@@ -25,7 +29,10 @@ export default function TopicDetail(): ReactNode {
   const lessonSize = useSettings((s) => s.lessonSize)
   const navigate = useNavigate()
   const now = useNow()
-  const [filter, setFilter] = useState<Filter>('all')
+  const [filter, setFilter] = useState<WordFilter>(EMPTY_FILTER)
+  // Từ có ghi chú nhắc tới ([[từ]]) → hiện nút mở ghi chú
+  const noteKeys = useLiveQuery(async () => new Set((await db.notes.toArray()).flatMap((n) => n.links)), [])
+  const { onLink, element: noteModal } = useNoteLinkHandler()
 
   const tp = useMemo(
     () =>
@@ -48,14 +55,19 @@ export default function TopicDetail(): ReactNode {
   }
   if (!topic || !words || !progress) return null
 
-  const newCount = tp.total - tp.learned
-  const learnedWords = words.filter((w) => (progress.get(w.id)?.box ?? 0) > 0)
-  const dueWords = words.filter((w) => isDue(progress.get(w.id), now))
-  const clozeCount = words.filter(canCloze).length
-  const drillCount = words.filter(canDrill).length
+  const filtering = isFilterActive(filter)
+  const filtered = filtering ? applyWordFilter(words, progress, filter, now) : words
+  // Đang lọc → các chế độ luyện chỉ dùng những từ đang hiện
+  const base = filtered
+  const newCount = base.filter((w) => (progress.get(w.id)?.box ?? 0) === 0).length
+  const learnedWords = base.filter((w) => (progress.get(w.id)?.box ?? 0) > 0)
+  const dueWords = base.filter((w) => isDue(progress.get(w.id), now))
+  const clozeCount = base.filter(canCloze).length
+  const drillCount = base.filter(canDrill).length
+  const defCount = base.filter(hasDefinition).length
 
   const start = async (kind: SessionKind): Promise<void> => {
-    const picked = pickWordsForKind(kind, words, progress, lessonSize, now)
+    const picked = pickWordsForKind(kind, base, progress, lessonSize, now)
     // Trắc nghiệm cần đủ phương án nhiễu: chủ đề ít từ thì lấy thêm từ cả gói / cả kho
     const pool =
       (kind === 'choice' || kind === 'drill') && words.length < 12
@@ -70,15 +82,15 @@ export default function TopicDetail(): ReactNode {
     {
       kind: 'lesson',
       note: newCount > 0 ? `${Math.min(lessonSize, newCount)} từ mới` : 'Đã học hết · ôn lại từ yếu',
-      disabled: words.length === 0
+      disabled: base.length === 0
     },
-    { kind: 'copy', note: `${Math.min(lessonSize, words.length)} từ`, disabled: words.length === 0 },
+    { kind: 'copy', note: `${Math.min(lessonSize, base.length)} từ`, disabled: base.length === 0 },
     {
       kind: 'recall',
-      note: learnedWords.length ? `${Math.min(lessonSize, words.length)} từ, ưu tiên từ đã học` : 'Chưa học từ nào — thử sức!',
-      disabled: words.length === 0
+      note: learnedWords.length ? `${Math.min(lessonSize, base.length)} từ, ưu tiên từ đã học` : 'Chưa học từ nào — thử sức!',
+      disabled: base.length === 0
     },
-    { kind: 'listen', note: `${Math.min(lessonSize, words.length)} từ`, disabled: words.length === 0 },
+    { kind: 'listen', note: `${Math.min(lessonSize, base.length)} từ`, disabled: base.length === 0 },
     {
       kind: 'cloze',
       note: clozeCount ? `${Math.min(lessonSize, clozeCount)} câu` : 'Cần từ có câu ví dụ',
@@ -86,37 +98,14 @@ export default function TopicDetail(): ReactNode {
     },
     {
       kind: 'choice',
-      note: clozeCount ? `${Math.min(lessonSize, words.length)} câu, 4 đáp án` : `${Math.min(lessonSize, words.length)} từ, chọn theo nghĩa`,
-      disabled: words.length < 2
+      note: clozeCount ? `${Math.min(lessonSize, base.length)} câu, 4 đáp án` : `${Math.min(lessonSize, base.length)} từ, chọn theo nghĩa`,
+      disabled: base.length < 2
     },
+    ...(defCount > 0 ? [{ kind: 'definition' as const, note: `${Math.min(lessonSize, defCount)} từ có định nghĩa` }] : []),
     ...(drillCount > 0
       ? [{ kind: 'drill' as const, note: `${Math.min(lessonSize, drillCount)} từ · họ từ, đồng nghĩa, collocation` }]
       : []),
     { kind: 'review', note: dueWords.length ? `${dueWords.length} từ đến hạn` : 'Chưa có từ đến hạn', disabled: dueWords.length === 0 }
-  ]
-
-  const filtered = words.filter((w) => {
-    const p = progress.get(w.id)
-    switch (filter) {
-      case 'new':
-        return !p || p.box === 0
-      case 'learning':
-        return !!p && p.box > 0 && p.status !== 'mastered'
-      case 'mastered':
-        return p?.status === 'mastered'
-      case 'due':
-        return isDue(p, now)
-      default:
-        return true
-    }
-  })
-
-  const FILTERS: { key: Filter; label: string; count: number }[] = [
-    { key: 'all', label: 'Tất cả', count: tp.total },
-    { key: 'new', label: 'Chưa học', count: newCount },
-    { key: 'learning', label: 'Đang học', count: tp.learned - tp.mastered },
-    { key: 'mastered', label: 'Đã thuộc', count: tp.mastered },
-    { key: 'due', label: 'Cần ôn', count: dueWords.length }
   ]
 
   return (
@@ -151,7 +140,14 @@ export default function TopicDetail(): ReactNode {
       </div>
 
       <div className="mt-8 mb-3 flex flex-wrap items-center justify-between gap-x-6">
-        <h2 className="text-lg font-semibold">Chọn chế độ luyện gõ</h2>
+        <h2 className="text-lg font-semibold">
+          Chọn chế độ luyện gõ
+          {filtering && (
+            <span className="ml-2 text-sm font-normal text-indigo-600 dark:text-indigo-400">
+              · theo bộ lọc ({filtered.length}/{words.length} từ)
+            </span>
+          )}
+        </h2>
         {words.length > 0 && (
           <Link
             to={`/typing?topic=${encodeURIComponent(topic.id)}`}
@@ -187,25 +183,15 @@ export default function TopicDetail(): ReactNode {
       </div>
 
       <div className="mt-8 mb-3 flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-lg font-semibold">Danh sách từ</h2>
-        <div className="flex flex-wrap gap-1">
-          {FILTERS.map((f) => (
-            <button
-              key={f.key}
-              type="button"
-              onClick={() => setFilter(f.key)}
-              className={cx(
-                'cursor-pointer rounded-full px-3 py-1 text-sm transition-colors',
-                filter === f.key
-                  ? 'bg-indigo-600 text-white'
-                  : 'bg-white text-slate-600 ring-1 ring-slate-200 hover:bg-slate-50 dark:bg-slate-900 dark:text-slate-300 dark:ring-slate-800'
-              )}
-            >
-              {f.label} <span className="opacity-70">{f.count}</span>
-            </button>
-          ))}
-        </div>
+        <h2 className="text-lg font-semibold">
+          Danh sách từ <span className="text-sm font-normal text-slate-500">{filtered.length}/{words.length}</span>
+        </h2>
       </div>
+      {words.length > 0 && (
+        <div className="mb-3">
+          <WordFilterBar words={words} progress={progress} now={now} value={filter} onChange={setFilter} />
+        </div>
+      )}
 
       {words.length === 0 ? (
         <Card>
@@ -235,6 +221,11 @@ export default function TopicDetail(): ReactNode {
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="truncate">{w.meaningVi}</div>
+                    {w.definitionEn && (
+                      <div className="truncate text-sm text-slate-600 italic dark:text-slate-400" title={w.definitionEn}>
+                        {w.definitionEn}
+                      </div>
+                    )}
                     {w.example && <div className="truncate text-sm text-slate-500">{w.example}</div>}
                     {!!(w.synonyms?.length || w.collocations?.length || w.family?.length) && (
                       <div className="truncate text-xs text-slate-500">
@@ -254,6 +245,16 @@ export default function TopicDetail(): ReactNode {
                       <span className="text-xs text-slate-500">Ôn {formatDue(p.nextReviewAt, now)}</span>
                     )}
                   </div>
+                  {noteKeys?.has(linkKey('w', w.word)) && (
+                    <button
+                      type="button"
+                      onClick={() => onLink(linkKey('w', w.word))}
+                      className="emoji cursor-pointer rounded-full p-1.5 text-lg hover:bg-slate-100 dark:hover:bg-slate-800"
+                      title="Xem ghi chú về từ này"
+                    >
+                      🗒️
+                    </button>
+                  )}
                   <button
                     type="button"
                     onClick={() => speak(w.word)}
@@ -269,6 +270,7 @@ export default function TopicDetail(): ReactNode {
           </ul>
         </Card>
       )}
+      {noteModal}
     </div>
   )
 }

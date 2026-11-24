@@ -5,7 +5,7 @@ import { getMeta, setMeta } from '@/db/repo'
 import { newlyUnlocked, type AchievementContext, type UnlockedMap } from '@/core/achievements'
 import { goalStreak } from '@/core/goals'
 import { summarize, topicProgress } from '@/core/stats'
-import { levelInfo, longestCorrectRun, totalXp, type LevelInfo } from '@/core/xp'
+import { levelInfo, longestCorrectRun, totalTextXp, totalXp, type LevelInfo } from '@/core/xp'
 import type { Highscores } from '@/core/game'
 import { useSettings } from '@/store/settingsStore'
 import { toast } from '@/components/Toast'
@@ -28,19 +28,24 @@ export function useGamification(): Gamification | undefined {
   const highscores = useMeta<Highscores>('highscores', {})
 
   const data = useLiveQuery(async () => {
+    const [textAttempts, textProgress, notes] = await Promise.all([
+      db.textAttempts.toArray(),
+      db.textProgress.toArray(),
+      db.notes.count()
+    ])
     const [attempts, sessions, progress, words] = await Promise.all([
       db.attempts.toArray(),
       db.sessions.toArray(),
       db.progress.toArray(),
       db.words.toArray()
     ])
-    return { attempts, sessions, progress, words }
+    return { attempts, sessions, progress, words, textAttempts, textProgress, notes }
   }, [])
 
   return useMemo(() => {
     if (!data || !unlocked || !highscores) return undefined
-    const { attempts, sessions, progress, words } = data
-    const xp = totalXp(attempts)
+    const { attempts, sessions, progress, words, textAttempts, textProgress, notes } = data
+    const xp = totalXp(attempts) + totalTextXp(textAttempts)
     const level = levelInfo(xp)
     const summary = summarize(progress, sessions, words.length, now)
     const progressMap = new Map(progress.map((p) => [p.wordId, p]))
@@ -82,7 +87,10 @@ export function useGamification(): Gamification | undefined {
       examLearned,
       completedExamTopics,
       choiceCorrect,
-      drillCorrect
+      drillCorrect,
+      dictationCorrect: textAttempts.filter((a) => a.mode === 'dictation' && a.correct).length,
+      readingDone: textProgress.filter((p) => p.modesDone.includes('reading')).length,
+      notes
     }
     return { xp, level, ctx, unlocked, highscores }
   }, [data, unlocked, highscores, now, dailyGoalWords, dailyGoalMinutes])

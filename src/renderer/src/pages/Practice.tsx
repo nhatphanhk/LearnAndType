@@ -3,12 +3,14 @@ import { Navigate, useNavigate } from 'react-router-dom'
 import { db } from '@/db/schema'
 import { pickLessonWords } from '@/core/queue'
 import { calcAccuracy, calcWpm, makeCloze } from '@/core/typing'
+import { maskTerm } from '@/core/definitions'
 import { currentItem, currentWord, sessionStats, targetOf, usePractice } from '@/store/practiceStore'
 import { useSettings } from '@/store/settingsStore'
 import { speak, stopSpeaking } from '@/hooks/useSpeech'
 import { sfx } from '@/hooks/sfx'
 import { useTopic } from '@/hooks/useData'
 import { TypingSlots } from '@/components/TypingSlots'
+import { QuickNoteModal } from '@/components/NoteLinks'
 import { WordImage, hasWordVisual } from '@/components/WordImage'
 import { Badge, Button, Card, Kbd, StatTile, cx } from '@/components/ui'
 import { KIND_INFO, MODE_LABEL, formatDuration, posLabel } from '@/labels'
@@ -82,6 +84,7 @@ function Runner(): ReactNode {
   const item = currentItem(s)
   const word = currentWord(s)
   const [composing, setComposing] = useState(false)
+  const [noting, setNoting] = useState(false)
 
   // Giữ focus vào ô nhập ẩn
   useEffect(() => {
@@ -125,8 +128,10 @@ function Runner(): ReactNode {
 
   const reveal = item.mode === 'copy' || s.phase !== 'typing'
   const listenPrompt = item.mode === 'listen' && !reveal
+  // Chế độ Định nghĩa: chỉ thấy định nghĩa tiếng Anh (ẩn nghĩa Việt, ảnh) cho tới khi trả lời
+  const definitionPrompt = item.mode === 'definition' && !reveal && !!word.definitionEn
   // Phiên "Gõ chữ", hoặc từ không có ảnh/emoji → chỉ hiển thị chữ
-  const showImage = !listenPrompt && !s.textOnly && hasWordVisual(word)
+  const showImage = !listenPrompt && !definitionPrompt && !s.textOnly && hasWordVisual(word)
   const target = targetOf(word, item)
   const cloze =
     item.mode === 'cloze' || item.mode === 'choice'
@@ -139,7 +144,7 @@ function Runner(): ReactNode {
   // Họ từ / đồng nghĩa: từ đang học là đề bài, đáp án là từ khác → luôn hiện từ
   const showWord = reveal || item.mode === 'family' || item.mode === 'synonym'
   // Trắc nghiệm có câu: như đề Part 5, không cho xem nghĩa trước khi chọn
-  const showMeaning = !listenPrompt && !(choicePrompt && cloze)
+  const showMeaning = !listenPrompt && !definitionPrompt && !(choicePrompt && cloze)
   const total = s.queue.length
   const wpm = calcWpm(s.correctKeystrokes, s.activeMs)
   const acc = calcAccuracy(s.correctKeystrokes, s.keystrokes)
@@ -154,6 +159,11 @@ function Runner(): ReactNode {
       e.preventDefault()
       const opt = options[Number(e.key) - 1]
       if (opt) void st.choose(opt)
+      return
+    }
+    if (e.ctrlKey && e.key.toLowerCase() === 'n') {
+      e.preventDefault()
+      setNoting(true)
       return
     }
     if (e.key === 'Enter') {
@@ -186,6 +196,12 @@ function Runner(): ReactNode {
     instruction = (
       <>
         Gõ từ tiếng Anh rồi nhấn <Kbd>Enter</Kbd> · Không nhớ? Nhấn <Kbd>Tab</Kbd> để gợi ý
+      </>
+    )
+  } else if (item.mode === 'definition') {
+    instruction = (
+      <>
+        Gõ từ tiếng Anh khớp với định nghĩa rồi nhấn <Kbd>Enter</Kbd> · Nhấn <Kbd>Tab</Kbd> để gợi ý
       </>
     )
   } else if (item.mode === 'choice') {
@@ -317,6 +333,19 @@ function Runner(): ReactNode {
             {!reveal && item.mode === 'recall' && word.partOfSpeech && (
               <div className="mt-1 text-sm text-slate-500">({posLabel(word.partOfSpeech)})</div>
             )}
+            {definitionPrompt && (
+              <div className="max-w-2xl" data-role="definition-prompt">
+                <div className="text-2xl leading-snug font-medium text-slate-800 dark:text-slate-100">
+                  “{maskTerm(word.definitionEn ?? '', word.word)}”
+                </div>
+                {word.partOfSpeech && <div className="mt-2 text-sm text-slate-500">({posLabel(word.partOfSpeech)})</div>}
+              </div>
+            )}
+            {reveal && word.definitionEn && (
+              <div className="mt-1 max-w-2xl text-sm text-slate-500 italic dark:text-slate-400" data-role="definition">
+                {word.definitionEn}
+              </div>
+            )}
 
             {item.mode === 'family' && s.phase === 'typing' && (
               <div className="mt-5 rounded-xl bg-slate-50 px-5 py-4 text-xl dark:bg-slate-800/60" data-role="drill-prompt">
@@ -427,9 +456,26 @@ function Runner(): ReactNode {
           <Kbd>Ctrl</Kbd>+<Kbd>Space</Kbd> nghe lại
         </span>
         <span>
+          <Kbd>Ctrl</Kbd>+<Kbd>N</Kbd> ghi chú
+        </span>
+        <span>
           <Kbd>Esc</Kbd> kết thúc
         </span>
       </footer>
+
+      {/* Chặn onMouseUp của khung (vốn trả focus về ô gõ ẩn) khi đang ghi chú */}
+      <div onMouseUp={(e) => e.stopPropagation()}>
+        <QuickNoteModal
+          open={noting}
+          onClose={() => {
+            setNoting(false)
+            inputRef.current?.focus()
+          }}
+          title={`Từ: ${word.word}`}
+          tags={['từ vựng']}
+          body={`[[${word.word}]] — ${word.meaningVi}${word.example ? `\n\n> ${word.example}` : ''}\n\n`}
+        />
+      </div>
 
       <input
         ref={inputRef}
@@ -441,7 +487,7 @@ function Runner(): ReactNode {
           setComposing(false)
           void usePractice.getState().input(e.currentTarget.value)
         }}
-        onBlur={() => setTimeout(() => inputRef.current?.focus(), 0)}
+        onBlur={() => setTimeout(() => !noting && inputRef.current?.focus(), 0)}
         autoFocus
         autoComplete="off"
         autoCorrect="off"

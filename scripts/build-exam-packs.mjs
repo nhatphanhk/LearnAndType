@@ -81,6 +81,7 @@ function readCsv(file) {
     topic: pick(r, 'topic', 'chủ đề', 'lesson', 'unit'),
     example: pick(r, 'example', 'ví dụ'),
     exampleVi: pick(r, 'exampleVi', 'dịch ví dụ'),
+    definition: pick(r, 'definition', 'definitionEn', 'định nghĩa'),
     emoji: pick(r, 'emoji'),
     synonyms: list(pick(r, 'synonyms', 'đồng nghĩa')),
     collocations: list(pick(r, 'collocations', 'collocation')),
@@ -119,7 +120,7 @@ const saveCache = (c) => {
   fs.writeFileSync(CACHE_FILE, JSON.stringify(c, null, 1))
 }
 const cacheKey = (w) => `${w.word.toLowerCase()}|${w.pos}`
-const needsEnrich = (w) => !w.meaningVi || !w.ipa || !w.example || !w.exampleVi
+const needsEnrich = (w) => !w.meaningVi || !w.ipa || !w.example || !w.exampleVi || !w.definition
 
 async function enrich(words, exam) {
   const key = process.env.GEMINI_API_KEY
@@ -133,6 +134,7 @@ async function enrich(words, exam) {
       `You build an English vocabulary deck for Vietnamese learners preparing for ${exam.toUpperCase()}.\n` +
       'For each item return: word, meaningVi (short Vietnamese meaning for that part of speech), ipa (US, with slashes), pos, ' +
       `example (one natural ${exam === 'ielts' ? 'academic' : 'business/workplace'} sentence using the word), exampleVi (Vietnamese translation), ` +
+      'definition (short learner-dictionary English definition that does not contain the word itself), ' +
       'synonyms (max 3), collocations (max 3 common ones), family (other forms of the word family, max 4).\n' +
       'Return ONLY a JSON array in the same order.\n' +
       JSON.stringify(batch.map((w) => ({ word: w.word, pos: w.pos, meaningVi: w.meaningVi || undefined })))
@@ -160,7 +162,7 @@ async function enrich(words, exam) {
   for (const w of words) {
     const r = cache[cacheKey(w)]
     if (!r) continue
-    for (const k of ['meaningVi', 'ipa', 'pos', 'example', 'exampleVi']) if (!w[k] && typeof r[k] === 'string') w[k] = r[k].trim()
+    for (const k of ['meaningVi', 'ipa', 'pos', 'example', 'exampleVi', 'definition']) if (!w[k] && typeof r[k] === 'string') w[k] = r[k].trim()
     for (const k of ['synonyms', 'collocations', 'family'])
       if (!w[k].length && Array.isArray(r[k])) w[k] = r[k].filter((s) => typeof s === 'string' && s.trim())
   }
@@ -218,7 +220,7 @@ async function buildPack(name, dirs, levels) {
       byWord.set(k, { ...r })
       continue
     }
-    for (const f of ['meaningVi', 'ipa', 'pos', 'cefr', 'topic', 'example', 'exampleVi', 'emoji']) prev[f] ||= r[f]
+    for (const f of ['meaningVi', 'ipa', 'pos', 'cefr', 'topic', 'example', 'exampleVi', 'definition', 'emoji']) prev[f] ||= r[f]
     for (const f of ['synonyms', 'collocations', 'family', 'tags']) prev[f] = [...new Set([...prev[f], ...r[f]])]
   }
   const words = [...byWord.values()]

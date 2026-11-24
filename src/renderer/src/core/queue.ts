@@ -2,6 +2,7 @@ import type { PracticeMode, SessionKind, Word, WordProgress } from '@/types'
 import { isDue } from './srs'
 import { makeCloze } from './typing'
 import { canDrill } from './drill'
+import { hasDefinition } from './definitions'
 
 export interface QueueItem {
   wordId: string
@@ -92,6 +93,8 @@ export function pickWordsForKind(
       return pickPracticeWords(words.filter(canCloze), progress, size)
     case 'drill':
       return pickPracticeWords(words.filter(canDrill), progress, size)
+    case 'definition':
+      return pickPracticeWords(words.filter(hasDefinition), progress, size)
     case 'choice': {
       // Ưu tiên từ có câu ví dụ (đúng dạng Part 5); thiếu thì dùng nghĩa
       const withSentence = words.filter(canCloze)
@@ -102,9 +105,11 @@ export function pickWordsForKind(
   }
 }
 
-/** Chọn chế độ kiểm tra cho lượt ôn tập, xoay vòng Nhớ → Nghe → Điền câu. */
+/** Chọn chế độ kiểm tra cho lượt ôn tập, xoay vòng Nhớ → Nghe → Điền câu → Định nghĩa. */
 function reviewMode(word: Word, index: number): PracticeMode {
-  const modes: PracticeMode[] = canCloze(word) ? ['recall', 'listen', 'cloze'] : ['recall', 'listen']
+  const modes: PracticeMode[] = ['recall', 'listen']
+  if (canCloze(word)) modes.push('cloze')
+  if (hasDefinition(word)) modes.push('definition')
   return modes[index % modes.length]
 }
 
@@ -130,11 +135,16 @@ export function buildQueue(kind: SessionKind, words: readonly Word[], rng: Rng =
       return shuffle(words, rng).map((w) => item(w, canCloze(w) ? 'cloze' : 'recall'))
     case 'choice':
       return shuffle(words, rng).map((w) => item(w, 'choice'))
+    case 'definition':
+      return shuffle(words, rng).map((w) => item(w, hasDefinition(w) ? 'definition' : 'recall'))
     case 'drill':
       // Cần kho phương án nhiễu → dựng bởi buildDrillQueue (core/drill.ts) trong store
       return []
     case 'review':
       return shuffle(words, rng).map((w, i) => item(w, reviewMode(w, i)))
+    case 'text':
+      // Câu & đoạn văn có màn luyện riêng (TextPractice)
+      return []
   }
 }
 

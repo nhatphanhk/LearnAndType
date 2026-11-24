@@ -71,10 +71,11 @@ const POS_ALIASES: Record<string, string> = {
   'phr v': 'phr',
   phrv: 'phr',
   'phrasal verb': 'phr',
-  idiom: 'phr',
+  idiom: 'idiom',
+  idioms: 'idiom',
   'cụm từ': 'phr',
   'cụm động từ': 'phr',
-  'thành ngữ': 'phr'
+  'thành ngữ': 'idiom'
 }
 
 /** "(n)", "v.", "noun", "danh từ", "n/v" → khóa của POS_LABEL; không nhận ra thì undefined. */

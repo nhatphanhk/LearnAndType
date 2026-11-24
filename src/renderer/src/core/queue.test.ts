@@ -117,3 +117,21 @@ describe('requeue', () => {
     expect(next[4].retry).toBe(1)
   })
 })
+
+describe('chế độ Định nghĩa', () => {
+  const withDef = { ...word('agenda'), definitionEn: 'a list of the subjects to be discussed at a meeting' }
+  const noDef = word('memo')
+  it('chỉ chọn từ có định nghĩa', () => {
+    expect(pickWordsForKind('definition', [noDef, withDef], new Map(), 10, 0).map((w) => w.id)).toEqual(['agenda'])
+  })
+  it('từ không có định nghĩa thì quay về Nhớ từ', () => {
+    const q = buildQueue('definition', [withDef, noDef], rng)
+    expect(Object.fromEntries(q.map((i) => [i.wordId, i.mode]))).toEqual({ agenda: 'definition', memo: 'recall' })
+  })
+  it('ôn tập xoay vòng có cả chế độ Định nghĩa khi từ có định nghĩa', () => {
+    const q = buildQueue('review', [withDef, withDef, withDef], () => 0)
+    expect(q.map((i) => i.mode)).toContain('recall')
+    const modes = buildQueue('review', Array.from({ length: 6 }, (_, i) => ({ ...withDef, id: 'w' + i })), () => 0.99).map((i) => i.mode)
+    expect(modes).toContain('definition')
+  })
+})

@@ -1,0 +1,17 @@
+{
+  "id": "idioms",
+  "version": 1,
+  "name": "Thành ngữ & cụm từ",
+  "nameEn": "Idioms & Phrases",
+  "emoji": "💡",
+  "description": "Thành ngữ thông dụng, cụm động từ (phrasal verbs), cụm từ công sở và học thuật, câu giao tiếp hằng ngày — mỗi mục có nghĩa, ví dụ và bản dịch.",
+  "exam": "general",
+  "sources": ["LearnAndType (tự soạn)"],
+  "topics": [
+    { "id": "common-idioms", "name": "Thành ngữ thông dụng", "nameEn": "Common Idioms", "emoji": "💡" },
+    { "id": "phrasal-verbs", "name": "Cụm động từ", "nameEn": "Phrasal Verbs", "emoji": "🔗" },
+    { "id": "business-phrases", "name": "Cụm từ công sở", "nameEn": "Business Phrases", "emoji": "💼" },
+    { "id": "academic-phrases", "name": "Cụm từ học thuật", "nameEn": "Academic Phrases", "emoji": "🎓" },
+    { "id": "daily-expressions", "name": "Câu nói hằng ngày", "nameEn": "Everyday Expressions", "emoji": "💬" }
+  ]
+}

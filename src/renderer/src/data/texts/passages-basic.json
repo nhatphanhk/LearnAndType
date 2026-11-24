@@ -1,0 +1,401 @@
+{
+  "app": "LearnAndType-texts",
+  "order": 4,
+  "id": "passages-basic",
+  "name": "Đoạn văn cơ bản",
+  "emoji": "📗",
+  "description": "Đoạn văn ngắn về đời sống, công việc, du lịch (A2–B1), có bản dịch từng câu và câu hỏi đọc hiểu.",
+  "tags": ["đoạn văn"],
+  "items": [
+    {
+      "id": "p01", "title": "My morning routine", "cefr": "A2",
+      "s": [
+        ["I usually wake up at half past six.", "Tôi thường thức dậy lúc sáu rưỡi."],
+        ["First, I drink a glass of water and open the window.", "Đầu tiên, tôi uống một cốc nước và mở cửa sổ."],
+        ["Then I take a quick shower and get dressed.", "Sau đó tôi tắm nhanh và mặc quần áo."],
+        ["For breakfast, I usually have bread, eggs and a cup of tea.", "Bữa sáng tôi thường ăn bánh mì, trứng và một tách trà."],
+        ["I leave home at half past seven and walk to the bus stop.", "Tôi rời nhà lúc bảy rưỡi và đi bộ ra trạm xe buýt."],
+        ["The bus takes about twenty minutes to get to my office.", "Xe buýt mất khoảng hai mươi phút để đến văn phòng tôi."]
+      ],
+      "questions": [
+        { "q": "What does the writer do first in the morning?", "options": ["Takes a shower", "Drinks a glass of water", "Makes tea", "Walks to the bus stop"], "answer": 1, "explainVi": "Câu 2: First, I drink a glass of water…" },
+        { "q": "What does the writer usually drink at breakfast?", "options": ["Coffee", "Milk", "Tea", "Juice"], "answer": 2 },
+        { "q": "How does the writer get to work?", "options": ["By car", "On foot", "By bike", "By bus"], "answer": 3 },
+        { "q": "How long is the bus ride?", "options": ["About ten minutes", "About twenty minutes", "Half an hour", "One hour"], "answer": 1 }
+      ]
+    },
+    {
+      "id": "p02", "title": "A new neighbour", "cefr": "A2",
+      "s": [
+        ["Last month, a new family moved into the house next to ours.", "Tháng trước, một gia đình mới chuyển đến căn nhà cạnh nhà chúng tôi."],
+        ["They have two children and a big brown dog.", "Họ có hai đứa con và một con chó to màu nâu."],
+        ["On their first weekend, my mother baked a cake and took it to them.", "Vào cuối tuần đầu tiên, mẹ tôi nướng một chiếc bánh và mang sang cho họ."],
+        ["They were very happy and invited us in for tea.", "Họ rất vui và mời chúng tôi vào uống trà."],
+        ["Now their son and I often play football in the park after school.", "Giờ con trai họ và tôi thường chơi bóng ở công viên sau giờ học."]
+      ],
+      "questions": [
+        { "q": "When did the family move in?", "options": ["Last week", "Last month", "Last year", "Yesterday"], "answer": 1 },
+        { "q": "What did the writer's mother bring them?", "options": ["Flowers", "Tea", "A cake", "A present for the dog"], "answer": 2 },
+        { "q": "What do the writer and the neighbour's son do together?", "options": ["Walk the dog", "Play football", "Study", "Bake cakes"], "answer": 1 }
+      ]
+    },
+    {
+      "id": "p03", "title": "Shopping at the market", "cefr": "A2",
+      "s": [
+        ["Every Saturday morning, I go to the local market with my grandmother.", "Mỗi sáng thứ Bảy, tôi đi chợ gần nhà cùng bà."],
+        ["The market is busy and noisy, but the food is fresh and cheap.", "Chợ đông và ồn nhưng đồ ăn tươi và rẻ."],
+        ["My grandmother always buys fish, vegetables and fruit.", "Bà tôi luôn mua cá, rau và hoa quả."],
+        ["She knows many of the sellers, so they often give her a small discount.", "Bà quen nhiều người bán nên họ thường bớt cho bà một chút."],
+        ["I like the market because I can try different kinds of fruit.", "Tôi thích đi chợ vì có thể thử nhiều loại trái cây khác nhau."]
+      ],
+      "questions": [
+        { "q": "Who does the writer go to the market with?", "options": ["Their mother", "Their grandmother", "A friend", "Their sister"], "answer": 1 },
+        { "q": "Why do sellers give the grandmother a discount?", "options": ["She buys a lot", "She is old", "She knows them", "She pays in cash"], "answer": 2 },
+        { "q": "What does the writer like about the market?", "options": ["It is quiet", "It opens late", "They can try different fruit", "It sells clothes"], "answer": 2 }
+      ]
+    },
+    {
+      "id": "p04", "title": "A weekend trip", "cefr": "A2",
+      "s": [
+        ["Last weekend, my friends and I took a trip to the mountains.", "Cuối tuần trước, tôi và các bạn đi du lịch lên núi."],
+        ["We left the city early on Saturday and drove for four hours.", "Chúng tôi rời thành phố từ sáng sớm thứ Bảy và lái xe bốn tiếng."],
+        ["The weather was cool and the views were amazing.", "Thời tiết mát mẻ và cảnh đẹp tuyệt vời."],
+        ["We stayed in a small wooden house near a lake.", "Chúng tôi ở trong một ngôi nhà gỗ nhỏ gần hồ."],
+        ["In the evening, we cooked dinner outside and sang songs together.", "Buổi tối, chúng tôi nấu ăn ngoài trời và cùng nhau hát."],
+        ["It was tiring, but it was the best weekend of the year.", "Tuy mệt nhưng đó là cuối tuần tuyệt nhất trong năm."]
+      ],
+      "questions": [
+        { "q": "How did they travel to the mountains?", "options": ["By train", "By car", "By plane", "By bus"], "answer": 1 },
+        { "q": "Where did they stay?", "options": ["In a hotel", "In a tent", "In a wooden house", "With friends"], "answer": 2 },
+        { "q": "What did they do in the evening?", "options": ["Went swimming", "Watched a film", "Cooked outside and sang", "Went to a restaurant"], "answer": 2 }
+      ]
+    },
+    {
+      "id": "p05", "title": "Learning to cook", "cefr": "A2",
+      "s": [
+        ["When I started university, I didn't know how to cook.", "Khi bắt đầu học đại học, tôi không biết nấu ăn."],
+        ["I ate instant noodles almost every day.", "Tôi ăn mì gói gần như mỗi ngày."],
+        ["After a few weeks, I felt tired and unhealthy.", "Sau vài tuần, tôi thấy mệt mỏi và không khỏe."],
+        ["So I watched cooking videos online and practised simple recipes.", "Vì thế tôi xem video nấu ăn trên mạng và luyện các công thức đơn giản."],
+        ["Now I can make soup, fried rice and a few Vietnamese dishes.", "Giờ tôi có thể nấu súp, cơm rang và vài món Việt."],
+        ["Cooking at home is cheaper and much healthier.", "Nấu ăn ở nhà rẻ hơn và tốt cho sức khỏe hơn nhiều."]
+      ],
+      "questions": [
+        { "q": "What did the writer eat almost every day at first?", "options": ["Fried rice", "Soup", "Instant noodles", "Bread"], "answer": 2 },
+        { "q": "How did the writer learn to cook?", "options": ["From a friend", "At a cooking school", "From online videos", "From a book"], "answer": 2 },
+        { "q": "According to the writer, cooking at home is…", "options": ["more expensive", "cheaper and healthier", "too difficult", "boring"], "answer": 1 }
+      ]
+    },
+    {
+      "id": "p06", "title": "The library", "cefr": "A2",
+      "s": [
+        ["The city library is my favourite place to study.", "Thư viện thành phố là nơi học yêu thích của tôi."],
+        ["It is quiet, bright and has free Wi-Fi.", "Nơi đây yên tĩnh, sáng sủa và có Wi-Fi miễn phí."],
+        ["You can borrow up to five books for three weeks.", "Bạn có thể mượn tối đa năm cuốn sách trong ba tuần."],
+        ["If you return a book late, you have to pay a small fine.", "Nếu trả sách muộn, bạn phải nộp một khoản phạt nhỏ."],
+        ["The library is open every day except Sunday.", "Thư viện mở cửa hằng ngày trừ Chủ nhật."]
+      ],
+      "questions": [
+        { "q": "How many books can you borrow?", "options": ["Three", "Four", "Five", "Ten"], "answer": 2 },
+        { "q": "What happens if you return a book late?", "options": ["You can't borrow again", "You pay a small fine", "Nothing", "You must buy the book"], "answer": 1 },
+        { "q": "When is the library closed?", "options": ["Saturday", "Monday", "Sunday", "Every evening"], "answer": 2 }
+      ]
+    },
+    {
+      "id": "p07", "title": "A job interview", "cefr": "B1",
+      "s": [
+        ["Yesterday I had my first job interview at a software company.", "Hôm qua tôi có buổi phỏng vấn xin việc đầu tiên tại một công ty phần mềm."],
+        ["I was so nervous that I couldn't eat breakfast.", "Tôi hồi hộp đến mức không ăn nổi bữa sáng."],
+        ["The interviewer asked me about my studies and my previous projects.", "Người phỏng vấn hỏi tôi về việc học và các dự án trước đây."],
+        ["I also had to solve a short programming problem on a whiteboard.", "Tôi còn phải giải một bài lập trình ngắn trên bảng trắng."],
+        ["At the end, she told me they would contact me within a week.", "Cuối buổi, cô ấy nói họ sẽ liên lạc với tôi trong vòng một tuần."],
+        ["I think it went well, but I'm trying not to get my hopes up.", "Tôi nghĩ buổi phỏng vấn ổn, nhưng tôi cố không quá kỳ vọng."]
+      ],
+      "questions": [
+        { "q": "How did the writer feel before the interview?", "options": ["Relaxed", "Hungry", "Nervous", "Bored"], "answer": 2 },
+        { "q": "What did the writer have to do on a whiteboard?", "options": ["Draw a diagram", "Solve a programming problem", "Write their name", "Explain a project"], "answer": 1 },
+        { "q": "When will the company contact the writer?", "options": ["Tomorrow", "Within a week", "Within a month", "They won't"], "answer": 1 },
+        { "q": "'Not to get my hopes up' means the writer…", "options": ["is sure to get the job", "doesn't want the job", "doesn't want to expect too much", "will call the company"], "answer": 2 }
+      ]
+    },
+    {
+      "id": "p08", "title": "Working from home", "cefr": "B1",
+      "s": [
+        ["Since last year, I have been working from home three days a week.", "Từ năm ngoái, tôi làm việc tại nhà ba ngày mỗi tuần."],
+        ["I save a lot of time because I don't have to commute.", "Tôi tiết kiệm được nhiều thời gian vì không phải đi lại."],
+        ["However, it is sometimes hard to concentrate at home.", "Tuy nhiên, đôi khi khó tập trung khi ở nhà."],
+        ["My children make noise, and the fridge is always too close!", "Con tôi làm ồn, còn tủ lạnh thì lúc nào cũng quá gần!"],
+        ["To stay focused, I set clear working hours and take short breaks.", "Để giữ tập trung, tôi đặt giờ làm việc rõ ràng và nghỉ giải lao ngắn."],
+        ["I also go to the office on Mondays and Thursdays to see my colleagues.", "Tôi cũng đến văn phòng vào thứ Hai và thứ Năm để gặp đồng nghiệp."]
+      ],
+      "questions": [
+        { "q": "How many days a week does the writer work from home?", "options": ["Two", "Three", "Four", "Five"], "answer": 1 },
+        { "q": "What is one problem of working from home for the writer?", "options": ["Slow internet", "It is hard to concentrate", "Long commute", "No computer"], "answer": 1 },
+        { "q": "Why does the writer go to the office?", "options": ["To use the printer", "To see colleagues", "For meetings with clients", "Because the boss requires it"], "answer": 1 }
+      ]
+    },
+    {
+      "id": "p09", "title": "A lost phone", "cefr": "B1",
+      "s": [
+        ["On my way home from work, I realised that my phone was missing.", "Trên đường đi làm về, tôi nhận ra mình bị mất điện thoại."],
+        ["I checked my bag and my pockets, but it wasn't there.", "Tôi kiểm tra túi xách và túi quần áo nhưng không thấy."],
+        ["I borrowed a stranger's phone and called my own number.", "Tôi mượn điện thoại của một người lạ và gọi vào số của mình."],
+        ["A kind woman answered and said she had found it on the bus.", "Một người phụ nữ tốt bụng nghe máy và nói đã nhặt được nó trên xe buýt."],
+        ["We met at a café near the station, and she gave it back to me.", "Chúng tôi gặp nhau ở một quán cà phê gần ga và cô ấy trả lại cho tôi."],
+        ["I bought her a coffee to say thank you.", "Tôi mời cô ấy một ly cà phê để cảm ơn."]
+      ],
+      "questions": [
+        { "q": "Where was the phone found?", "options": ["At the office", "On the bus", "In a café", "At the station"], "answer": 1 },
+        { "q": "How did the writer contact the person who found the phone?", "options": ["By email", "They went to the police", "They called their own number", "They posted online"], "answer": 2 },
+        { "q": "What did the writer do to thank the woman?", "options": ["Gave her money", "Bought her a coffee", "Sent flowers", "Wrote a letter"], "answer": 1 }
+      ]
+    },
+    {
+      "id": "p10", "title": "Healthy habits", "cefr": "B1",
+      "s": [
+        ["Doctors say that small daily habits can greatly improve our health.", "Các bác sĩ nói rằng những thói quen nhỏ hằng ngày có thể cải thiện sức khỏe rất nhiều."],
+        ["For example, walking for thirty minutes a day reduces the risk of heart disease.", "Ví dụ, đi bộ ba mươi phút mỗi ngày giúp giảm nguy cơ bệnh tim."],
+        ["Drinking enough water helps us stay focused and energetic.", "Uống đủ nước giúp chúng ta tập trung và tràn đầy năng lượng."],
+        ["Getting seven to eight hours of sleep is also very important.", "Ngủ đủ bảy đến tám tiếng cũng rất quan trọng."],
+        ["Finally, spending less time on screens before bed can improve sleep quality.", "Cuối cùng, bớt dùng màn hình trước khi ngủ có thể cải thiện chất lượng giấc ngủ."]
+      ],
+      "questions": [
+        { "q": "How long should we walk each day, according to the text?", "options": ["Ten minutes", "Thirty minutes", "One hour", "Two hours"], "answer": 1 },
+        { "q": "What does drinking enough water help with?", "options": ["Losing weight", "Staying focused and energetic", "Sleeping longer", "Heart disease"], "answer": 1 },
+        { "q": "What can improve sleep quality?", "options": ["Drinking coffee", "Less screen time before bed", "Eating late", "Walking at night"], "answer": 1 }
+      ]
+    },
+    {
+      "id": "p11", "title": "An email to a hotel", "cefr": "B1",
+      "s": [
+        ["Dear Sir or Madam, I would like to book a double room for two nights.", "Kính gửi Quý khách sạn, tôi muốn đặt một phòng đôi trong hai đêm."],
+        ["We will arrive on the 14th of July and leave on the 16th.", "Chúng tôi sẽ đến vào ngày 14 tháng Bảy và rời đi ngày 16."],
+        ["Could you tell me if breakfast is included in the price?", "Quý khách sạn có thể cho tôi biết giá phòng đã bao gồm bữa sáng chưa?"],
+        ["We would also prefer a quiet room with a view of the sea, if possible.", "Nếu được, chúng tôi muốn một phòng yên tĩnh nhìn ra biển."],
+        ["I look forward to hearing from you.", "Tôi mong nhận được phản hồi."],
+        ["Best regards, Anna Nguyen", "Trân trọng, Anna Nguyen"]
+      ],
+      "questions": [
+        { "q": "How many nights does Anna want to stay?", "options": ["One", "Two", "Three", "Four"], "answer": 1 },
+        { "q": "What does Anna ask about?", "options": ["Parking", "Breakfast", "Wi-Fi", "The airport shuttle"], "answer": 1 },
+        { "q": "What kind of room would Anna prefer?", "options": ["A single room", "A room near the lift", "A quiet room with a sea view", "A cheap room"], "answer": 2 }
+      ]
+    },
+    {
+      "id": "p12", "title": "Learning English with films", "cefr": "B1",
+      "s": [
+        ["Watching films is a fun way to improve your English.", "Xem phim là một cách thú vị để cải thiện tiếng Anh."],
+        ["At first, you can use subtitles in your own language.", "Lúc đầu, bạn có thể dùng phụ đề tiếng mẹ đẻ."],
+        ["Later, switch to English subtitles so you can connect sounds with words.", "Sau đó, chuyển sang phụ đề tiếng Anh để liên kết âm thanh với chữ."],
+        ["When you hear a useful phrase, pause the film and write it down.", "Khi nghe được cụm từ hữu ích, hãy dừng phim và ghi lại."],
+        ["Repeating lines out loud also helps you practise pronunciation.", "Nhắc lại lời thoại thành tiếng cũng giúp bạn luyện phát âm."],
+        ["Choose films you enjoy, and you will want to keep learning.", "Hãy chọn phim bạn thích, và bạn sẽ muốn tiếp tục học."]
+      ],
+      "questions": [
+        { "q": "Why should you switch to English subtitles?", "options": ["They are easier", "To connect sounds with words", "Because films have no others", "To watch faster"], "answer": 1 },
+        { "q": "What should you do when you hear a useful phrase?", "options": ["Ignore it", "Turn off the film", "Pause and write it down", "Search for another film"], "answer": 2 },
+        { "q": "Repeating lines out loud helps with…", "options": ["grammar", "spelling", "pronunciation", "reading speed"], "answer": 2 }
+      ]
+    },
+    {
+      "id": "p13", "title": "Notice: office move", "cefr": "B1",
+      "s": [
+        ["Please note that our office will move to a new building next month.", "Xin lưu ý rằng văn phòng chúng ta sẽ chuyển sang tòa nhà mới vào tháng sau."],
+        ["The new address is 25 River Street, on the fifth floor.", "Địa chỉ mới là số 25 phố River, tầng năm."],
+        ["The move will take place over the weekend of the 20th.", "Việc chuyển văn phòng sẽ diễn ra vào cuối tuần ngày 20."],
+        ["All employees should pack their personal items by Friday afternoon.", "Tất cả nhân viên nên đóng gói đồ cá nhân trước chiều thứ Sáu."],
+        ["Boxes and labels are available from the reception desk.", "Có thể lấy hộp và nhãn tại quầy lễ tân."],
+        ["If you have any questions, please contact the facilities team.", "Nếu có câu hỏi, vui lòng liên hệ bộ phận cơ sở vật chất."]
+      ],
+      "questions": [
+        { "q": "What is this notice about?", "options": ["A new manager", "Moving to a new office", "A holiday", "A training course"], "answer": 1 },
+        { "q": "When should employees pack their items?", "options": ["By Monday morning", "By Friday afternoon", "On the 20th", "Next month"], "answer": 1 },
+        { "q": "Where can employees get boxes?", "options": ["From the facilities team", "From the reception desk", "From the new building", "From the shop"], "answer": 1 }
+      ]
+    },
+    {
+      "id": "p14", "title": "Street food in Hanoi", "cefr": "B1",
+      "s": [
+        ["Hanoi is famous for its delicious and affordable street food.", "Hà Nội nổi tiếng với ẩm thực đường phố ngon và rẻ."],
+        ["Visitors often start the day with a bowl of hot pho.", "Du khách thường bắt đầu ngày mới với một bát phở nóng."],
+        ["At lunchtime, bun cha, grilled pork with noodles, is a popular choice.", "Buổi trưa, bún chả — thịt nướng ăn với bún — là lựa chọn phổ biến."],
+        ["Many stalls are run by families who have cooked the same dish for decades.", "Nhiều quán do các gia đình đã nấu cùng một món suốt hàng chục năm điều hành."],
+        ["Sitting on small plastic stools by the road is part of the experience.", "Ngồi ghế nhựa nhỏ bên đường cũng là một phần của trải nghiệm."]
+      ],
+      "questions": [
+        { "q": "What do visitors often eat in the morning?", "options": ["Bun cha", "Pho", "Banh mi", "Spring rolls"], "answer": 1 },
+        { "q": "What is bun cha?", "options": ["Beef soup", "Grilled pork with noodles", "Fried rice", "A sandwich"], "answer": 1 },
+        { "q": "Who runs many food stalls?", "options": ["Big companies", "Students", "Families", "Tourists"], "answer": 2 }
+      ]
+    },
+    {
+      "id": "p15", "title": "Saving money", "cefr": "B1",
+      "s": [
+        ["Many young people find it difficult to save money.", "Nhiều người trẻ thấy khó tiết kiệm tiền."],
+        ["One simple method is to save a fixed amount as soon as you get paid.", "Một cách đơn giản là để riêng một khoản cố định ngay khi nhận lương."],
+        ["You can also track your spending with an app for one month.", "Bạn cũng có thể theo dõi chi tiêu bằng ứng dụng trong một tháng."],
+        ["Most people are surprised by how much they spend on coffee and snacks.", "Hầu hết mọi người bất ngờ vì đã chi nhiều cho cà phê và đồ ăn vặt."],
+        ["Cooking at home and avoiding impulse purchases can make a big difference.", "Nấu ăn ở nhà và tránh mua sắm bốc đồng có thể tạo ra khác biệt lớn."]
+      ],
+      "questions": [
+        { "q": "When should you save a fixed amount?", "options": ["At the end of the month", "As soon as you get paid", "Once a year", "When you have extra money"], "answer": 1 },
+        { "q": "What surprises most people when they track spending?", "options": ["Rent", "Transport", "Coffee and snacks", "Clothes"], "answer": 2 },
+        { "q": "What is an 'impulse purchase'?", "options": ["A planned purchase", "Buying something without thinking", "A discount", "A monthly bill"], "answer": 1 }
+      ]
+    },
+    {
+      "id": "p16", "title": "A volunteer day", "cefr": "B1",
+      "s": [
+        ["Last Sunday, our company organised a volunteer day at the beach.", "Chủ nhật vừa rồi, công ty chúng tôi tổ chức một ngày tình nguyện ở bãi biển."],
+        ["More than fifty employees and their families joined the event.", "Hơn năm mươi nhân viên và gia đình đã tham gia."],
+        ["We collected over two hundred kilograms of plastic and other rubbish.", "Chúng tôi đã thu gom hơn hai trăm ki-lô-gam nhựa và rác khác."],
+        ["The children especially enjoyed finding strange objects in the sand.", "Bọn trẻ đặc biệt thích thú khi tìm được những đồ vật lạ trong cát."],
+        ["After the clean-up, we had a picnic and played games together.", "Sau khi dọn dẹp, chúng tôi đi picnic và chơi trò chơi cùng nhau."],
+        ["Everyone agreed that we should do it again next year.", "Mọi người đều đồng ý rằng năm sau nên làm lại."]
+      ],
+      "questions": [
+        { "q": "Where did the volunteer day take place?", "options": ["In a park", "At the beach", "At the office", "In a school"], "answer": 1 },
+        { "q": "How much rubbish did they collect?", "options": ["Fifty kilograms", "Over two hundred kilograms", "One ton", "Two kilograms"], "answer": 1 },
+        { "q": "What did they do after the clean-up?", "options": ["Went home", "Had a meeting", "Had a picnic and played games", "Went swimming"], "answer": 2 }
+      ]
+    },
+    {
+      "id": "p17", "title": "Train announcement", "cefr": "B1",
+      "s": [
+        ["Attention, please. The 10:15 train to Da Nang is running about twenty minutes late.", "Xin chú ý. Chuyến tàu 10 giờ 15 đi Đà Nẵng bị trễ khoảng hai mươi phút."],
+        ["This is due to a technical problem on the line.", "Nguyên nhân là do sự cố kỹ thuật trên tuyến."],
+        ["The train will now depart from platform four instead of platform two.", "Tàu sẽ khởi hành từ sân ga số bốn thay vì sân ga số hai."],
+        ["Passengers are advised to keep their tickets ready for inspection.", "Hành khách được khuyên chuẩn bị sẵn vé để kiểm tra."],
+        ["We apologise for any inconvenience.", "Chúng tôi xin lỗi vì sự bất tiện này."]
+      ],
+      "questions": [
+        { "q": "Why is the train late?", "options": ["Bad weather", "A technical problem", "Too many passengers", "A strike"], "answer": 1 },
+        { "q": "Which platform will the train leave from now?", "options": ["Platform one", "Platform two", "Platform four", "Platform ten"], "answer": 2 },
+        { "q": "How late is the train?", "options": ["Ten minutes", "Fifteen minutes", "About twenty minutes", "One hour"], "answer": 2 }
+      ]
+    },
+    {
+      "id": "p18", "title": "My first marathon", "cefr": "B1",
+      "s": [
+        ["Two years ago, I couldn't run for more than five minutes.", "Hai năm trước, tôi không thể chạy quá năm phút."],
+        ["A friend encouraged me to join a beginners' running club.", "Một người bạn khuyến khích tôi tham gia câu lạc bộ chạy bộ cho người mới."],
+        ["We trained three times a week and slowly increased the distance.", "Chúng tôi tập ba lần một tuần và tăng dần cự ly."],
+        ["Last month, I finished my first full marathon in just under five hours.", "Tháng trước, tôi hoàn thành cuộc marathon đầu tiên với thời gian chưa đến năm tiếng."],
+        ["My legs hurt for days, but I felt incredibly proud.", "Chân tôi đau mấy ngày liền, nhưng tôi cảm thấy vô cùng tự hào."]
+      ],
+      "questions": [
+        { "q": "Who encouraged the writer to start running?", "options": ["A doctor", "A friend", "A coach", "Their parents"], "answer": 1 },
+        { "q": "How often did the club train?", "options": ["Every day", "Once a week", "Three times a week", "Twice a month"], "answer": 2 },
+        { "q": "How long did the marathon take?", "options": ["Just under five hours", "Exactly three hours", "More than six hours", "Two hours"], "answer": 0 }
+      ]
+    },
+    {
+      "id": "p19", "title": "Online shopping", "cefr": "B1",
+      "s": [
+        ["Online shopping has become part of everyday life for many people.", "Mua sắm trực tuyến đã trở thành một phần cuộc sống hằng ngày của nhiều người."],
+        ["It is convenient because you can buy almost anything without leaving home.", "Nó tiện lợi vì bạn có thể mua gần như mọi thứ mà không cần ra khỏi nhà."],
+        ["Prices are often lower, and it is easy to compare different products.", "Giá thường rẻ hơn và dễ so sánh các sản phẩm khác nhau."],
+        ["However, you cannot touch or try on items before you buy them.", "Tuy nhiên, bạn không thể chạm vào hay thử đồ trước khi mua."],
+        ["It is also important to protect your personal information when paying online.", "Việc bảo vệ thông tin cá nhân khi thanh toán trực tuyến cũng rất quan trọng."]
+      ],
+      "questions": [
+        { "q": "Why is online shopping convenient?", "options": ["You can buy without leaving home", "Shops are open late", "Delivery is always free", "You can talk to sellers"], "answer": 0 },
+        { "q": "What is a disadvantage mentioned in the text?", "options": ["High prices", "You can't try items on", "Slow websites", "Few products"], "answer": 1 },
+        { "q": "What should you protect when paying online?", "options": ["Your phone", "Your password only", "Your personal information", "Your address book"], "answer": 2 }
+      ]
+    },
+    {
+      "id": "p20", "title": "A thank-you note", "cefr": "A2",
+      "s": [
+        ["Dear Ms. Hoa, thank you so much for teaching us this year.", "Cô Hoa kính mến, cảm ơn cô rất nhiều vì đã dạy chúng em năm nay."],
+        ["Your lessons were always interesting and full of energy.", "Những tiết học của cô luôn thú vị và tràn đầy năng lượng."],
+        ["Before your class, I was afraid of speaking English.", "Trước khi học lớp cô, em rất sợ nói tiếng Anh."],
+        ["Now I can talk to tourists and even make jokes in English.", "Giờ em có thể nói chuyện với du khách và thậm chí đùa bằng tiếng Anh."],
+        ["We will miss you very much. Love, Minh and the class 9A", "Chúng em sẽ rất nhớ cô. Thân thương, Minh và lớp 9A"]
+      ],
+      "questions": [
+        { "q": "Who is Ms. Hoa?", "options": ["A tourist", "A teacher", "Minh's mother", "A classmate"], "answer": 1 },
+        { "q": "How did Minh feel about speaking English before the class?", "options": ["Excited", "Bored", "Afraid", "Confident"], "answer": 2 },
+        { "q": "What can Minh do now?", "options": ["Teach English", "Talk to tourists", "Write books", "Travel abroad alone"], "answer": 1 }
+      ]
+    },
+    {
+      "id": "p21", "title": "A visit to the doctor", "cefr": "A2",
+      "s": [
+        ["Last Monday, Nam woke up with a bad headache and a sore throat.", "Thứ Hai tuần trước, Nam thức dậy với cơn đau đầu dữ dội và đau họng."],
+        ["He called his office and said he could not come to work.", "Anh gọi cho văn phòng và báo rằng mình không thể đi làm."],
+        ["Then he went to a small clinic near his house.", "Sau đó anh đến một phòng khám nhỏ gần nhà."],
+        ["The doctor checked his temperature and looked at his throat.", "Bác sĩ đo nhiệt độ và khám họng cho anh."],
+        ["She said it was only a cold and gave him some medicine.", "Bác sĩ nói anh chỉ bị cảm và kê cho anh ít thuốc."],
+        ["She told him to drink a lot of water and rest for two days.", "Bác sĩ dặn anh uống nhiều nước và nghỉ ngơi hai ngày."]
+      ],
+      "questions": [
+        { "q": "What was wrong with Nam?", "options": ["He broke his leg", "He had a headache and a sore throat", "He had a toothache", "He was very tired"], "answer": 1, "explainVi": "Câu đầu: \"woke up with a bad headache and a sore throat\"." },
+        { "q": "Where did Nam go?", "options": ["To a hospital in the city", "To his office", "To a clinic near his house", "To a pharmacy"], "answer": 2, "explainVi": "\"he went to a small clinic near his house\"." },
+        { "q": "What did the doctor tell him to do?", "options": ["Go back to work", "Drink water and rest for two days", "Have an operation", "Come back next week"], "answer": 1, "explainVi": "\"drink a lot of water and rest for two days\"." }
+      ]
+    },
+    {
+      "id": "p22", "title": "My best friend", "cefr": "A2",
+      "s": [
+        ["My best friend is called Lan, and we have known each other since primary school.", "Bạn thân nhất của tôi tên là Lan, chúng tôi quen nhau từ hồi tiểu học."],
+        ["She is tall, with long black hair and a big smile.", "Cô ấy cao, có mái tóc đen dài và nụ cười rất tươi."],
+        ["Lan is very kind and always helps me when I have a problem.", "Lan rất tốt bụng và luôn giúp tôi khi tôi gặp chuyện."],
+        ["We both love music, so we often go to concerts together.", "Cả hai chúng tôi đều yêu âm nhạc nên thường đi xem hòa nhạc cùng nhau."],
+        ["Now she studies in another city, but we talk on the phone every weekend.", "Bây giờ cô ấy học ở thành phố khác, nhưng cuối tuần nào chúng tôi cũng gọi điện cho nhau."]
+      ],
+      "questions": [
+        { "q": "When did the writer meet Lan?", "options": ["At university", "At primary school", "At work", "Last year"], "answer": 1, "explainVi": "\"we have known each other since primary school\"." },
+        { "q": "What do they both enjoy?", "options": ["Sports", "Cooking", "Music", "Travelling"], "answer": 2, "explainVi": "\"We both love music\"." },
+        { "q": "How do they keep in touch now?", "options": ["They write letters", "They meet every day", "They talk on the phone every weekend", "They do not keep in touch"], "answer": 2, "explainVi": "\"we talk on the phone every weekend\"." }
+      ]
+    },
+    {
+      "id": "p23", "title": "A rainy day", "cefr": "A2",
+      "s": [
+        ["On Saturday, we planned to have a picnic in the park.", "Thứ Bảy, chúng tôi định đi dã ngoại ở công viên."],
+        ["However, when we woke up, it was raining heavily.", "Tuy nhiên, khi chúng tôi thức dậy thì trời đang mưa to."],
+        ["We were disappointed, but my mother had a good idea.", "Chúng tôi thất vọng, nhưng mẹ tôi có một ý hay."],
+        ["We put a blanket on the living room floor and had the picnic at home.", "Chúng tôi trải tấm chăn ra sàn phòng khách và tổ chức buổi dã ngoại ngay tại nhà."],
+        ["We ate sandwiches, played board games and watched a funny film.", "Chúng tôi ăn bánh mì kẹp, chơi cờ và xem một bộ phim hài."],
+        ["In the end, it was one of the best days of the summer.", "Rốt cuộc, đó lại là một trong những ngày vui nhất mùa hè."]
+      ],
+      "questions": [
+        { "q": "What did the family plan to do?", "options": ["Go swimming", "Have a picnic in the park", "Visit their grandparents", "Go shopping"], "answer": 1, "explainVi": "\"we planned to have a picnic in the park\"." },
+        { "q": "Why did they change their plan?", "options": ["It was too hot", "The park was closed", "It was raining heavily", "They were sick"], "answer": 2, "explainVi": "\"it was raining heavily\"." },
+        { "q": "How did the writer feel about the day in the end?", "options": ["Bored", "Angry", "It was one of the best days", "Tired"], "answer": 2, "explainVi": "Câu cuối: \"one of the best days of the summer\"." }
+      ]
+    },
+    {
+      "id": "p24", "title": "Planning a birthday party", "cefr": "B1",
+      "s": [
+        ["Next Friday is my sister's twentieth birthday, so I'm planning a surprise party for her.", "Thứ Sáu tới là sinh nhật lần thứ hai mươi của em gái tôi, nên tôi đang lên kế hoạch tổ chức một bữa tiệc bất ngờ."],
+        ["I have already booked a small room at a café near our house.", "Tôi đã đặt một phòng nhỏ ở quán cà phê gần nhà."],
+        ["About fifteen of her friends have promised to come, and they will arrive before she does.", "Khoảng mười lăm người bạn của em ấy đã hứa sẽ đến, và họ sẽ có mặt trước em ấy."],
+        ["My mother is going to make a chocolate cake, which is my sister's favourite.", "Mẹ tôi sẽ làm một chiếc bánh sô-cô-la, loại bánh em tôi thích nhất."],
+        ["The hardest part is keeping it a secret, because my sister always notices everything.", "Khó nhất là giữ bí mật, vì em tôi lúc nào cũng để ý mọi thứ."]
+      ],
+      "questions": [
+        { "q": "Where will the party take place?", "options": ["At home", "At a café", "At a restaurant in the city", "At school"], "answer": 1, "explainVi": "\"booked a small room at a café\"." },
+        { "q": "Who will make the cake?", "options": ["The writer", "A bakery", "The writer's mother", "The sister's friends"], "answer": 2, "explainVi": "\"My mother is going to make a chocolate cake\"." },
+        { "q": "What is the most difficult part, according to the writer?", "options": ["Finding a place", "Paying for the party", "Keeping the party a secret", "Inviting friends"], "answer": 2, "explainVi": "\"The hardest part is keeping it a secret\"." }
+      ]
+    },
+    {
+      "id": "p25", "title": "Moving to a new city", "cefr": "B1",
+      "s": [
+        ["Six months ago, I moved from a small town to Ho Chi Minh City for a new job.", "Sáu tháng trước, tôi chuyển từ một thị trấn nhỏ lên Thành phố Hồ Chí Minh vì công việc mới."],
+        ["At first, everything seemed too fast and too noisy.", "Lúc đầu, mọi thứ có vẻ quá nhanh và quá ồn ào."],
+        ["I often got lost because the streets all looked the same to me.", "Tôi thường bị lạc vì với tôi đường nào trông cũng giống nhau."],
+        ["Gradually, I learned to use the buses and found a few favourite places to eat.", "Dần dần, tôi học được cách đi xe buýt và tìm được vài quán ăn yêu thích."],
+        ["I also joined a running club, where I made some good friends.", "Tôi còn tham gia một câu lạc bộ chạy bộ và kết được vài người bạn tốt."],
+        ["Now the city feels like home, although I still miss the quiet evenings in my hometown.", "Giờ thành phố đã như nhà của tôi, dù tôi vẫn nhớ những buổi tối yên tĩnh ở quê."]
+      ],
+      "questions": [
+        { "q": "Why did the writer move?", "options": ["To study", "For a new job", "To live with family", "For a holiday"], "answer": 1, "explainVi": "\"moved ... for a new job\"." },
+        { "q": "What problem did the writer have at first?", "options": ["They could not find a job", "They often got lost", "They did not like the food", "They had no money"], "answer": 1, "explainVi": "\"I often got lost\"." },
+        { "q": "How did the writer make friends?", "options": ["At work", "By joining a running club", "At a language school", "Through neighbours"], "answer": 1, "explainVi": "\"joined a running club, where I made some good friends\"." }
+      ]
+    }
+  ]
+}

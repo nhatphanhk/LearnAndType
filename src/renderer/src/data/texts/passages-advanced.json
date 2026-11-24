@@ -1,0 +1,419 @@
+{
+  "app": "LearnAndType-texts",
+  "order": 5,
+  "id": "passages-advanced",
+  "name": "Đoạn văn nâng cao",
+  "emoji": "📘",
+  "description": "Email công việc, thông báo, bài báo ngắn và đoạn kiểu IELTS Reading (B2–C1), có bản dịch và câu hỏi đọc hiểu.",
+  "tags": ["đoạn văn"],
+  "items": [
+    {
+      "id": "p01", "title": "Email: delayed shipment", "cefr": "B2", "tags": ["toeic", "email"],
+      "s": [
+        ["Dear Mr. Lopez, thank you for your recent order of 300 office chairs.", "Kính gửi ông Lopez, cảm ơn ông đã đặt 300 chiếc ghế văn phòng gần đây."],
+        ["Unfortunately, due to a shortage of materials at our factory, your shipment will be delayed by approximately ten days.", "Rất tiếc, do nhà máy thiếu nguyên liệu, lô hàng của ông sẽ bị chậm khoảng mười ngày."],
+        ["We now expect to deliver the chairs on May 24 rather than May 14.", "Chúng tôi dự kiến giao ghế vào ngày 24 tháng Năm thay vì ngày 14."],
+        ["To compensate for the inconvenience, we would like to offer you a 5 percent discount on this order.", "Để bù đắp sự bất tiện, chúng tôi xin giảm giá 5% cho đơn hàng này."],
+        ["Alternatively, you may cancel the order without any charge.", "Hoặc ông có thể hủy đơn hàng mà không mất phí."],
+        ["Please let us know which option you prefer by Friday.", "Vui lòng cho chúng tôi biết ông chọn phương án nào trước thứ Sáu."]
+      ],
+      "questions": [
+        { "q": "Why is the shipment delayed?", "options": ["A transport strike", "A shortage of materials", "A payment problem", "Bad weather"], "answer": 1 },
+        { "q": "When will the chairs probably be delivered?", "options": ["May 4", "May 14", "May 24", "Next Friday"], "answer": 2 },
+        { "q": "What is NOT offered to Mr. Lopez?", "options": ["A discount", "Free cancellation", "Express shipping", "A choice of options"], "answer": 2, "explainVi": "Thư chỉ đề nghị giảm giá 5% hoặc hủy miễn phí, không nhắc giao hàng nhanh." },
+        { "q": "What is Mr. Lopez asked to do?", "options": ["Pay the invoice", "Choose an option by Friday", "Visit the factory", "Order more chairs"], "answer": 1 }
+      ]
+    },
+    {
+      "id": "p02", "title": "Memo: new expense policy", "cefr": "B2", "tags": ["toeic"],
+      "s": [
+        ["To all staff: starting next month, a new procedure for travel expenses will take effect.", "Gửi toàn thể nhân viên: từ tháng sau, quy trình mới về chi phí công tác sẽ có hiệu lực."],
+        ["All claims must be submitted through the online portal within fourteen days of returning from a trip.", "Mọi yêu cầu thanh toán phải nộp qua cổng trực tuyến trong vòng mười bốn ngày sau chuyến công tác."],
+        ["Paper forms will no longer be accepted.", "Mẫu giấy sẽ không còn được chấp nhận."],
+        ["Each claim must include scanned copies of original receipts.", "Mỗi yêu cầu phải kèm bản quét hóa đơn gốc."],
+        ["Meals will be reimbursed up to a maximum of $50 per day.", "Chi phí ăn uống được hoàn tối đa 50 đô la mỗi ngày."],
+        ["A short training session on the portal will be held on Tuesday in Room 3B.", "Một buổi hướng dẫn ngắn về cổng trực tuyến sẽ diễn ra vào thứ Ba tại phòng 3B."]
+      ],
+      "questions": [
+        { "q": "What is the main purpose of the memo?", "options": ["To announce a new travel destination", "To explain a new expense procedure", "To introduce a new manager", "To cancel business trips"], "answer": 1 },
+        { "q": "Within how many days must claims be submitted?", "options": ["Seven", "Ten", "Fourteen", "Thirty"], "answer": 2 },
+        { "q": "What will no longer be accepted?", "options": ["Receipts", "Paper forms", "Online claims", "Meal expenses"], "answer": 1 },
+        { "q": "What is the daily limit for meals?", "options": ["$15", "$30", "$50", "There is no limit"], "answer": 2 }
+      ]
+    },
+    {
+      "id": "p03", "title": "Job advertisement", "cefr": "B2", "tags": ["toeic"],
+      "s": [
+        ["Greenfield Hotels is seeking an experienced Front Desk Supervisor for its downtown location.", "Chuỗi khách sạn Greenfield đang tìm Giám sát lễ tân có kinh nghiệm cho cơ sở ở trung tâm."],
+        ["The successful candidate will manage a team of six receptionists and handle guest complaints.", "Ứng viên trúng tuyển sẽ quản lý nhóm sáu lễ tân và xử lý khiếu nại của khách."],
+        ["Applicants must have at least three years of experience in the hospitality industry.", "Ứng viên phải có ít nhất ba năm kinh nghiệm trong ngành dịch vụ khách sạn."],
+        ["Fluency in English is required, and knowledge of a second language is an advantage.", "Yêu cầu thông thạo tiếng Anh; biết thêm ngoại ngữ thứ hai là một lợi thế."],
+        ["The position involves working some weekends and public holidays.", "Vị trí này đòi hỏi làm việc vào một số cuối tuần và ngày lễ."],
+        ["To apply, send your résumé and a cover letter to jobs@greenfield.example by June 10.", "Để ứng tuyển, gửi sơ yếu lý lịch và thư xin việc tới jobs@greenfield.example trước ngày 10 tháng Sáu."]
+      ],
+      "questions": [
+        { "q": "How many people will the supervisor manage?", "options": ["Three", "Six", "Ten", "Twelve"], "answer": 1 },
+        { "q": "What is required for the position?", "options": ["A university degree", "Three years of hospitality experience", "Two foreign languages", "A driving licence"], "answer": 1 },
+        { "q": "What does the job involve?", "options": ["Working some weekends", "Travelling abroad", "Cooking", "Only night shifts"], "answer": 0 },
+        { "q": "The word 'seeking' in the first sentence is closest in meaning to…", "options": ["firing", "looking for", "training", "paying"], "answer": 1 }
+      ]
+    },
+    {
+      "id": "p04", "title": "Customer review", "cefr": "B2", "tags": ["toeic"],
+      "s": [
+        ["I recently stayed at the Lakeside Inn for a three-day business trip.", "Gần đây tôi ở nhà nghỉ Lakeside ba ngày trong chuyến công tác."],
+        ["The location was perfect, just a five-minute walk from the conference centre.", "Vị trí hoàn hảo, chỉ cách trung tâm hội nghị năm phút đi bộ."],
+        ["My room was spotless, and the staff were extremely helpful.", "Phòng tôi sạch bong và nhân viên cực kỳ nhiệt tình."],
+        ["My only complaint is that the Wi-Fi was slow in the evenings.", "Điều duy nhất tôi phàn nàn là Wi-Fi chậm vào buổi tối."],
+        ["This made it difficult to join video calls with my team.", "Điều này khiến tôi khó tham gia các cuộc gọi video với nhóm."],
+        ["Overall, I would definitely stay here again and recommend it to colleagues.", "Nhìn chung, chắc chắn tôi sẽ quay lại và giới thiệu cho đồng nghiệp."]
+      ],
+      "questions": [
+        { "q": "Why did the writer stay at the inn?", "options": ["For a holiday", "For a business trip", "For a wedding", "To visit family"], "answer": 1 },
+        { "q": "What was the problem?", "options": ["The noise", "The dirty room", "Slow Wi-Fi in the evening", "Unfriendly staff"], "answer": 2 },
+        { "q": "The word 'spotless' means…", "options": ["very clean", "very small", "dark", "noisy"], "answer": 0 },
+        { "q": "What is the writer's overall opinion?", "options": ["Negative", "Positive", "Neutral", "Angry"], "answer": 1 }
+      ]
+    },
+    {
+      "id": "p05", "title": "The benefits of bilingualism", "cefr": "C1", "tags": ["ielts"],
+      "s": [
+        ["For many years, it was assumed that growing up with two languages confused children.", "Trong nhiều năm, người ta cho rằng lớn lên với hai ngôn ngữ khiến trẻ bị rối."],
+        ["Recent research, however, suggests the opposite.", "Tuy nhiên, nghiên cứu gần đây cho thấy điều ngược lại."],
+        ["Bilingual people constantly switch between languages, which exercises the brain's control systems.", "Người song ngữ liên tục chuyển đổi giữa các ngôn ngữ, giúp rèn luyện hệ thống kiểm soát của não."],
+        ["As a result, they often perform better on tasks that require attention and multitasking.", "Kết quả là họ thường làm tốt hơn các nhiệm vụ đòi hỏi sự tập trung và làm nhiều việc cùng lúc."],
+        ["Some studies even indicate that bilingualism may delay the onset of dementia by several years.", "Một số nghiên cứu còn cho thấy song ngữ có thể làm chậm khởi phát chứng sa sút trí tuệ vài năm."],
+        ["Nevertheless, researchers caution that these effects vary widely between individuals.", "Tuy vậy, các nhà nghiên cứu lưu ý rằng tác động này khác nhau rất nhiều giữa các cá nhân."]
+      ],
+      "questions": [
+        { "q": "What was the traditional belief about bilingual children?", "options": ["They were smarter", "They became confused", "They learned faster", "They spoke later than others"], "answer": 1 },
+        { "q": "Why might bilingual people be better at multitasking?", "options": ["They sleep more", "Switching languages exercises the brain", "They study harder", "They read more books"], "answer": 1 },
+        { "q": "What possible health benefit is mentioned?", "options": ["Better eyesight", "Lower blood pressure", "Delayed dementia", "Stronger bones"], "answer": 2 },
+        { "q": "What do researchers caution about?", "options": ["Effects differ between individuals", "Bilingualism is harmful", "The studies were fake", "Children should learn one language"], "answer": 0 }
+      ]
+    },
+    {
+      "id": "p06", "title": "Urban vertical farms", "cefr": "C1", "tags": ["ielts"],
+      "s": [
+        ["Vertical farming involves growing crops in stacked layers inside buildings.", "Canh tác thẳng đứng là trồng cây trên nhiều tầng xếp chồng bên trong các tòa nhà."],
+        ["Instead of soil, plants are often grown in nutrient-rich water under LED lights.", "Thay vì đất, cây thường được trồng trong nước giàu dinh dưỡng dưới đèn LED."],
+        ["Supporters argue that this method uses up to 95 percent less water than traditional agriculture.", "Những người ủng hộ cho rằng phương pháp này dùng ít hơn tới 95% lượng nước so với nông nghiệp truyền thống."],
+        ["Because farms can be located in cities, transport costs and emissions are also reduced.", "Vì trang trại có thể đặt trong thành phố, chi phí vận chuyển và khí thải cũng giảm."],
+        ["However, the high cost of electricity remains a major obstacle.", "Tuy nhiên, chi phí điện cao vẫn là trở ngại lớn."],
+        ["At present, vertical farms mainly produce leafy greens rather than staple crops such as wheat or rice.", "Hiện nay, trang trại thẳng đứng chủ yếu trồng rau lá chứ không phải cây lương thực chính như lúa mì hay lúa gạo."]
+      ],
+      "questions": [
+        { "q": "What do vertical farms often use instead of soil?", "options": ["Sand", "Nutrient-rich water", "Recycled paper", "Clay"], "answer": 1 },
+        { "q": "What is a main advantage mentioned?", "options": ["Lower electricity use", "Much less water use", "Cheaper land", "Bigger harvests of rice"], "answer": 1 },
+        { "q": "What is the biggest obstacle?", "options": ["Lack of workers", "High electricity costs", "Pests", "Bad weather"], "answer": 1 },
+        { "q": "What do vertical farms mainly produce now?", "options": ["Wheat", "Rice", "Leafy greens", "Fruit trees"], "answer": 2 }
+      ]
+    },
+    {
+      "id": "p07", "title": "The four-day work week", "cefr": "B2", "tags": ["ielts", "công sở"],
+      "s": [
+        ["Several companies around the world have experimented with a four-day work week.", "Một số công ty trên thế giới đã thử nghiệm tuần làm việc bốn ngày."],
+        ["In most trials, employees worked fewer hours but received the same salary.", "Trong hầu hết các thử nghiệm, nhân viên làm ít giờ hơn nhưng vẫn nhận lương như cũ."],
+        ["Many firms reported that productivity stayed the same or even increased.", "Nhiều công ty báo cáo năng suất giữ nguyên hoặc thậm chí tăng."],
+        ["Workers said they felt less stressed and had more time for family and hobbies.", "Người lao động cho biết họ bớt căng thẳng và có thêm thời gian cho gia đình và sở thích."],
+        ["Critics, however, point out that the model may not suit industries such as healthcare or retail.", "Tuy nhiên, những người phản biện chỉ ra rằng mô hình này có thể không phù hợp với các ngành như y tế hay bán lẻ."],
+        ["It remains to be seen whether the idea will become widespread.", "Liệu ý tưởng này có trở nên phổ biến hay không thì vẫn phải chờ xem."]
+      ],
+      "questions": [
+        { "q": "In most trials, what happened to salaries?", "options": ["They decreased", "They stayed the same", "They increased", "They were paid in bonuses"], "answer": 1 },
+        { "q": "What happened to productivity in many firms?", "options": ["It fell sharply", "It stayed the same or rose", "It was not measured", "It depended on salary"], "answer": 1 },
+        { "q": "Which industries might not suit the model?", "options": ["Software and design", "Healthcare and retail", "Banking and law", "Education and media"], "answer": 1 },
+        { "q": "What is the writer's conclusion?", "options": ["The model will fail", "Everyone will adopt it", "The future is uncertain", "It should be banned"], "answer": 2 }
+      ]
+    },
+    {
+      "id": "p08", "title": "Coral reefs in danger", "cefr": "C1", "tags": ["ielts", "môi trường"],
+      "s": [
+        ["Coral reefs cover less than one percent of the ocean floor, yet they support about a quarter of all marine species.", "Rạn san hô chiếm chưa đến 1% đáy đại dương nhưng là nơi sống của khoảng một phần tư các loài sinh vật biển."],
+        ["When sea temperatures rise, corals expel the tiny algae that live inside them and turn white.", "Khi nhiệt độ nước biển tăng, san hô đẩy những tảo nhỏ sống bên trong ra ngoài và chuyển sang màu trắng."],
+        ["This process, known as bleaching, does not kill corals immediately.", "Quá trình này, gọi là tẩy trắng, không giết chết san hô ngay lập tức."],
+        ["However, if high temperatures continue for several weeks, the corals may starve and die.", "Tuy nhiên, nếu nhiệt độ cao kéo dài vài tuần, san hô có thể chết đói."],
+        ["Scientists are now breeding heat-resistant corals in an effort to restore damaged reefs.", "Các nhà khoa học đang nhân giống san hô chịu nhiệt để phục hồi các rạn bị tổn hại."],
+        ["Yet most experts agree that cutting greenhouse gas emissions is the only long-term solution.", "Dù vậy, phần lớn chuyên gia đồng ý rằng cắt giảm khí nhà kính là giải pháp lâu dài duy nhất."]
+      ],
+      "questions": [
+        { "q": "What proportion of marine species do reefs support?", "options": ["One percent", "About a quarter", "Half", "Almost all"], "answer": 1 },
+        { "q": "What causes coral bleaching?", "options": ["Pollution from ships", "Rising sea temperatures", "Overfishing", "Tourists"], "answer": 1 },
+        { "q": "According to the text, bleaching…", "options": ["kills corals instantly", "is harmless", "can lead to death if it lasts", "only affects algae"], "answer": 2 },
+        { "q": "What do most experts see as the long-term solution?", "options": ["Breeding new corals", "Banning tourism", "Cutting emissions", "Cleaning beaches"], "answer": 2 }
+      ]
+    },
+    {
+      "id": "p09", "title": "Invitation to a product launch", "cefr": "B2", "tags": ["toeic", "email"],
+      "s": [
+        ["We are delighted to invite you to the launch of our new smart home system, HomeSense.", "Chúng tôi hân hạnh mời bạn đến buổi ra mắt hệ thống nhà thông minh mới HomeSense."],
+        ["The event will take place on Thursday, October 12, at the Riverside Convention Centre.", "Sự kiện sẽ diễn ra vào thứ Năm, ngày 12 tháng Mười, tại Trung tâm Hội nghị Riverside."],
+        ["Registration begins at 6:00 p.m., followed by a live demonstration at 6:30.", "Đăng ký bắt đầu lúc 6 giờ tối, sau đó là phần trình diễn trực tiếp lúc 6 giờ 30."],
+        ["Guests will have the opportunity to test the system and speak with our engineers.", "Khách mời sẽ có cơ hội dùng thử hệ thống và trò chuyện với các kỹ sư."],
+        ["Light refreshments will be served throughout the evening.", "Đồ ăn nhẹ được phục vụ suốt buổi tối."],
+        ["Seating is limited, so please confirm your attendance by October 5.", "Số chỗ có hạn, vui lòng xác nhận tham dự trước ngày 5 tháng Mười."]
+      ],
+      "questions": [
+        { "q": "What is being launched?", "options": ["A smartphone", "A smart home system", "A car", "A hotel"], "answer": 1 },
+        { "q": "What will happen at 6:30?", "options": ["Registration", "Dinner", "A live demonstration", "A speech by the CEO"], "answer": 2 },
+        { "q": "Why should guests confirm early?", "options": ["Tickets are expensive", "Seating is limited", "The date may change", "Parking is limited"], "answer": 1 },
+        { "q": "What will be served?", "options": ["A three-course dinner", "Light refreshments", "Nothing", "Only coffee"], "answer": 1 }
+      ]
+    },
+    {
+      "id": "p10", "title": "Sleep and memory", "cefr": "C1", "tags": ["ielts", "sức khỏe"],
+      "s": [
+        ["Sleep is not simply a period of rest; it plays an active role in learning.", "Giấc ngủ không chỉ là khoảng nghỉ ngơi; nó đóng vai trò tích cực trong việc học."],
+        ["During deep sleep, the brain replays and strengthens the memories formed during the day.", "Trong giấc ngủ sâu, não tái hiện và củng cố những ký ức hình thành trong ngày."],
+        ["In one experiment, students who slept after studying remembered 20 percent more than those who stayed awake.", "Trong một thí nghiệm, sinh viên ngủ sau khi học nhớ được nhiều hơn 20% so với những người thức."],
+        ["Lack of sleep, by contrast, reduces concentration and makes it harder to absorb new information.", "Ngược lại, thiếu ngủ làm giảm sự tập trung và khiến việc tiếp thu thông tin mới khó hơn."],
+        ["Researchers therefore advise students to avoid staying up all night before exams.", "Vì vậy, các nhà nghiên cứu khuyên sinh viên tránh thức trắng đêm trước kỳ thi."]
+      ],
+      "questions": [
+        { "q": "What does the brain do during deep sleep?", "options": ["Stops working", "Strengthens memories", "Forgets information", "Creates dreams only"], "answer": 1 },
+        { "q": "How much more did the students who slept remember?", "options": ["5 percent", "10 percent", "20 percent", "50 percent"], "answer": 2 },
+        { "q": "What advice do researchers give?", "options": ["Study all night", "Sleep before exams rather than staying up", "Drink coffee", "Study in groups"], "answer": 1 }
+      ]
+    },
+    {
+      "id": "p11", "title": "Company newsletter: green office", "cefr": "B2", "tags": ["toeic", "môi trường"],
+      "s": [
+        ["This year, our company launched the Green Office initiative to reduce its environmental impact.", "Năm nay, công ty chúng ta khởi động sáng kiến Văn phòng Xanh nhằm giảm tác động đến môi trường."],
+        ["Recycling bins have been placed on every floor, and single-use cups have been removed from the kitchens.", "Thùng tái chế đã được đặt ở mỗi tầng và cốc dùng một lần đã được bỏ khỏi khu bếp."],
+        ["Motion sensors now switch off the lights in empty meeting rooms.", "Cảm biến chuyển động giờ tự tắt đèn trong các phòng họp trống."],
+        ["Thanks to these changes, our electricity use fell by 18 percent in six months.", "Nhờ những thay đổi này, lượng điện tiêu thụ giảm 18% trong sáu tháng."],
+        ["Next, we plan to install bicycle racks and offer incentives to staff who cycle to work.", "Tiếp theo, chúng ta dự định lắp giá để xe đạp và có chính sách khuyến khích nhân viên đạp xe đi làm."]
+      ],
+      "questions": [
+        { "q": "What was removed from the kitchens?", "options": ["Coffee machines", "Single-use cups", "Recycling bins", "Fridges"], "answer": 1 },
+        { "q": "What do the motion sensors do?", "options": ["Open doors", "Switch off lights in empty rooms", "Count employees", "Control heating"], "answer": 1 },
+        { "q": "By how much did electricity use fall?", "options": ["8 percent", "18 percent", "28 percent", "80 percent"], "answer": 1 },
+        { "q": "What is planned next?", "options": ["Solar panels", "Bicycle racks and incentives", "A new building", "Electric cars"], "answer": 1 }
+      ]
+    },
+    {
+      "id": "p12", "title": "The history of coffee", "cefr": "B2", "tags": ["ielts"],
+      "s": [
+        ["According to legend, coffee was discovered in Ethiopia by a goat herder named Kaldi.", "Theo truyền thuyết, cà phê được một người chăn dê tên Kaldi ở Ethiopia phát hiện."],
+        ["He noticed that his goats became unusually energetic after eating the red berries of a certain plant.", "Anh ta nhận thấy đàn dê trở nên hăng hái lạ thường sau khi ăn quả đỏ của một loài cây."],
+        ["By the fifteenth century, coffee was being grown in Yemen and drunk in Arabian homes.", "Đến thế kỷ mười lăm, cà phê được trồng ở Yemen và được uống trong các gia đình Ả Rập."],
+        ["Coffee houses soon spread to Europe, where they became centres of business and debate.", "Các quán cà phê sớm lan sang châu Âu, nơi chúng trở thành trung tâm kinh doanh và tranh luận."],
+        ["Today, coffee is one of the most traded agricultural products in the world.", "Ngày nay, cà phê là một trong những nông sản được giao dịch nhiều nhất thế giới."],
+        ["Vietnam is currently the world's second-largest producer.", "Việt Nam hiện là nước sản xuất cà phê lớn thứ hai thế giới."]
+      ],
+      "questions": [
+        { "q": "Who discovered coffee, according to legend?", "options": ["A king", "A goat herder", "A merchant", "A doctor"], "answer": 1 },
+        { "q": "Where was coffee grown by the fifteenth century?", "options": ["Brazil", "Vietnam", "Yemen", "France"], "answer": 2 },
+        { "q": "What did coffee houses in Europe become?", "options": ["Hotels", "Centres of business and debate", "Schools", "Markets for goats"], "answer": 1 },
+        { "q": "What is said about Vietnam?", "options": ["It is the largest producer", "It is the second-largest producer", "It imports most of its coffee", "It discovered coffee"], "answer": 1 }
+      ]
+    },
+    {
+      "id": "p13", "title": "Online learning: pros and cons", "cefr": "B2", "tags": ["ielts", "giáo dục"],
+      "s": [
+        ["Online courses have made education accessible to millions of people around the world.", "Các khóa học trực tuyến đã giúp hàng triệu người trên thế giới tiếp cận giáo dục."],
+        ["Learners can study at any time, from any place, and often at a lower cost.", "Người học có thể học mọi lúc, mọi nơi và thường với chi phí thấp hơn."],
+        ["However, completion rates for many free online courses are below fifteen percent.", "Tuy nhiên, tỷ lệ hoàn thành của nhiều khóa học trực tuyến miễn phí dưới mười lăm phần trăm."],
+        ["Without a teacher or classmates, many students struggle to stay motivated.", "Không có giáo viên hay bạn học, nhiều học viên khó giữ được động lực."],
+        ["Courses that include live sessions and group projects tend to have better results.", "Các khóa học có buổi học trực tiếp và dự án nhóm thường đạt kết quả tốt hơn."]
+      ],
+      "questions": [
+        { "q": "What is an advantage of online courses?", "options": ["Strict schedules", "Studying at any time and place", "Higher prices", "Free certificates"], "answer": 1 },
+        { "q": "What is the completion rate of many free courses?", "options": ["Below fifteen percent", "About fifty percent", "Over ninety percent", "Unknown"], "answer": 0 },
+        { "q": "Why do many students fail to finish?", "options": ["Courses are too easy", "They lack motivation", "The internet is slow", "Courses are too short"], "answer": 1 },
+        { "q": "Which courses tend to have better results?", "options": ["Self-paced video courses", "Those with live sessions and group work", "The cheapest ones", "Courses without tests"], "answer": 1 }
+      ]
+    },
+    {
+      "id": "p14", "title": "Complaint letter", "cefr": "B2", "tags": ["toeic", "email"],
+      "s": [
+        ["I am writing to complain about the washing machine I purchased from your online store on March 3.", "Tôi viết thư để khiếu nại về chiếc máy giặt mua tại cửa hàng trực tuyến của quý công ty ngày 3 tháng Ba."],
+        ["The machine was delivered two weeks late, and the door was damaged.", "Máy được giao muộn hai tuần và cửa máy bị hỏng."],
+        ["Moreover, it makes a loud noise during the spin cycle.", "Hơn nữa, máy kêu rất to khi vắt."],
+        ["I contacted your customer service team twice, but no one has responded.", "Tôi đã liên hệ bộ phận chăm sóc khách hàng hai lần nhưng chưa ai phản hồi."],
+        ["I would like either a full refund or a replacement as soon as possible.", "Tôi muốn được hoàn tiền toàn bộ hoặc đổi máy mới càng sớm càng tốt."],
+        ["I have attached photos of the damage and a copy of my receipt.", "Tôi đã đính kèm ảnh chụp chỗ hỏng và bản sao hóa đơn."]
+      ],
+      "questions": [
+        { "q": "What problem is NOT mentioned?", "options": ["Late delivery", "A damaged door", "A loud noise", "The wrong colour"], "answer": 3 },
+        { "q": "How many times has the writer contacted customer service?", "options": ["Once", "Twice", "Three times", "Never"], "answer": 1 },
+        { "q": "What does the writer want?", "options": ["A discount", "A repair visit", "A refund or replacement", "An apology letter"], "answer": 2 },
+        { "q": "What has the writer attached?", "options": ["A video", "Photos and a receipt", "The warranty card", "Nothing"], "answer": 1 }
+      ]
+    },
+    {
+      "id": "p15", "title": "Why we procrastinate", "cefr": "C1", "tags": ["ielts"],
+      "s": [
+        ["Procrastination is often seen as a problem of laziness or poor time management.", "Sự trì hoãn thường bị coi là vấn đề của lười biếng hoặc quản lý thời gian kém."],
+        ["Psychologists, however, increasingly view it as a way of avoiding negative emotions.", "Tuy nhiên, các nhà tâm lý học ngày càng xem nó là cách né tránh cảm xúc tiêu cực."],
+        ["When a task feels boring, difficult or stressful, putting it off brings immediate relief.", "Khi một việc có vẻ nhàm chán, khó hoặc căng thẳng, việc trì hoãn mang lại cảm giác nhẹ nhõm tức thì."],
+        ["Unfortunately, this relief is temporary, and the stress usually returns stronger.", "Đáng tiếc, sự nhẹ nhõm này chỉ tạm thời và căng thẳng thường quay lại mạnh hơn."],
+        ["One effective strategy is to break a large task into very small steps.", "Một chiến lược hiệu quả là chia nhỏ việc lớn thành những bước rất nhỏ."],
+        ["Starting with just five minutes of work can reduce anxiety and build momentum.", "Bắt đầu chỉ với năm phút làm việc có thể giảm lo âu và tạo đà."]
+      ],
+      "questions": [
+        { "q": "How do psychologists increasingly view procrastination?", "options": ["As laziness", "As avoiding negative emotions", "As a medical illness", "As good planning"], "answer": 1 },
+        { "q": "What happens to the relief from putting a task off?", "options": ["It lasts forever", "It is temporary", "It improves performance", "It disappears immediately"], "answer": 1 },
+        { "q": "Which strategy is recommended?", "options": ["Working all night", "Breaking tasks into small steps", "Waiting for motivation", "Doing several tasks at once"], "answer": 1 },
+        { "q": "The word 'momentum' is closest in meaning to…", "options": ["fear", "speed and energy to continue", "a short break", "a deadline"], "answer": 1 }
+      ]
+    },
+    {
+      "id": "p16", "title": "Airport announcement", "cefr": "B2", "tags": ["toeic"],
+      "s": [
+        ["Good afternoon, passengers on Flight VN 254 to Tokyo.", "Xin chào quý hành khách trên chuyến bay VN 254 đi Tokyo."],
+        ["Due to heavy snow at Narita Airport, this flight has been delayed until 8:45 p.m.", "Do tuyết rơi dày ở sân bay Narita, chuyến bay bị hoãn đến 8 giờ 45 tối."],
+        ["Passengers may collect a meal voucher at the information desk near Gate 12.", "Hành khách có thể nhận phiếu ăn tại quầy thông tin gần cửa số 12."],
+        ["Those with connecting flights should speak to a ground staff member to rebook their tickets.", "Hành khách có chuyến bay nối chuyến vui lòng gặp nhân viên mặt đất để đổi vé."],
+        ["We will provide further updates as soon as more information becomes available.", "Chúng tôi sẽ cập nhật thêm ngay khi có thông tin mới."]
+      ],
+      "questions": [
+        { "q": "Why is the flight delayed?", "options": ["A technical fault", "Heavy snow in Tokyo", "A missing crew member", "Too much baggage"], "answer": 1 },
+        { "q": "Where can passengers get a meal voucher?", "options": ["At Gate 2", "On the plane", "At the information desk near Gate 12", "At the check-in counter"], "answer": 2 },
+        { "q": "What should passengers with connecting flights do?", "options": ["Wait at the gate", "Speak to ground staff", "Call the airline", "Go to the hotel"], "answer": 1 }
+      ]
+    },
+    {
+      "id": "p17", "title": "The rise of electric vehicles", "cefr": "C1", "tags": ["ielts", "công nghệ"],
+      "s": [
+        ["Sales of electric vehicles have grown rapidly over the past decade.", "Doanh số xe điện đã tăng nhanh trong thập kỷ qua."],
+        ["Falling battery prices and government subsidies have made them more affordable.", "Giá pin giảm và trợ cấp của chính phủ khiến xe điện dễ mua hơn."],
+        ["In some European countries, electric cars now account for more than half of new car sales.", "Ở một số nước châu Âu, xe điện hiện chiếm hơn một nửa doanh số xe mới."],
+        ["Nevertheless, a lack of charging stations remains a concern, particularly in rural areas.", "Tuy nhiên, thiếu trạm sạc vẫn là mối lo, đặc biệt ở vùng nông thôn."],
+        ["Critics also note that the environmental benefits depend on how the electricity is generated.", "Những người phản biện cũng lưu ý rằng lợi ích môi trường phụ thuộc vào cách sản xuất điện."],
+        ["If power comes mainly from coal, the reduction in emissions is much smaller.", "Nếu điện chủ yếu từ than, mức giảm khí thải nhỏ hơn nhiều."]
+      ],
+      "questions": [
+        { "q": "What has made electric vehicles more affordable?", "options": ["Higher fuel taxes only", "Cheaper batteries and subsidies", "Better roads", "Smaller cars"], "answer": 1 },
+        { "q": "What is a concern in rural areas?", "options": ["Too much traffic", "A lack of charging stations", "High car prices", "Bad weather"], "answer": 1 },
+        { "q": "When are the environmental benefits smaller?", "options": ["When power comes mainly from coal", "When cars are small", "In cold weather", "When batteries are cheap"], "answer": 0 },
+        { "q": "The word 'subsidies' refers to…", "options": ["taxes", "financial support from the government", "car parts", "traffic laws"], "answer": 1 }
+      ]
+    },
+    {
+      "id": "p18", "title": "Team-building workshop", "cefr": "B2", "tags": ["toeic", "công sở"],
+      "s": [
+        ["The Human Resources department will hold a team-building workshop on Saturday, April 6.", "Phòng Nhân sự sẽ tổ chức hội thảo gắn kết đội ngũ vào thứ Bảy, ngày 6 tháng Tư."],
+        ["The workshop aims to improve communication between departments.", "Hội thảo nhằm cải thiện giao tiếp giữa các phòng ban."],
+        ["Participants will be divided into small groups and given a series of problem-solving challenges.", "Người tham gia sẽ được chia thành nhóm nhỏ và giải một loạt thử thách."],
+        ["Transportation from the office to the venue will be provided.", "Công ty sẽ bố trí xe đưa đón từ văn phòng đến địa điểm."],
+        ["Participation is voluntary, but employees who attend will receive an extra day of leave.", "Tham gia là tự nguyện, nhưng nhân viên tham dự sẽ được thêm một ngày nghỉ phép."],
+        ["Please register with your department manager by March 29.", "Vui lòng đăng ký với trưởng phòng trước ngày 29 tháng Ba."]
+      ],
+      "questions": [
+        { "q": "What is the aim of the workshop?", "options": ["To train new staff", "To improve communication between departments", "To choose a new manager", "To plan a holiday"], "answer": 1 },
+        { "q": "What will participants do?", "options": ["Listen to lectures", "Solve challenges in small groups", "Play sports", "Write reports"], "answer": 1 },
+        { "q": "What will attendees receive?", "options": ["A bonus", "A certificate", "An extra day of leave", "A free lunch"], "answer": 2 },
+        { "q": "Is the workshop compulsory?", "options": ["Yes, for everyone", "Only for managers", "No, it is voluntary", "Only for new staff"], "answer": 2 }
+      ]
+    },
+    {
+      "id": "p19", "title": "The value of museums", "cefr": "C1", "tags": ["ielts", "văn hóa"],
+      "s": [
+        ["Some people argue that museums are no longer necessary in the digital age.", "Một số người cho rằng bảo tàng không còn cần thiết trong thời đại số."],
+        ["After all, high-quality images of famous artworks are freely available online.", "Suy cho cùng, ảnh chất lượng cao của các tác phẩm nổi tiếng có sẵn miễn phí trên mạng."],
+        ["However, seeing an original object can create a powerful emotional connection that a screen cannot replace.", "Tuy nhiên, được nhìn tận mắt hiện vật gốc tạo ra kết nối cảm xúc mạnh mẽ mà màn hình không thay thế được."],
+        ["Museums also carry out important research and conservation work behind the scenes.", "Bảo tàng còn thực hiện công tác nghiên cứu và bảo tồn quan trọng ở hậu trường."],
+        ["Moreover, many now offer interactive exhibits that attract younger visitors.", "Hơn nữa, nhiều nơi giờ có khu trưng bày tương tác thu hút khách trẻ."],
+        ["Rather than becoming obsolete, museums are evolving to meet modern expectations.", "Thay vì trở nên lỗi thời, bảo tàng đang thay đổi để đáp ứng kỳ vọng hiện đại."]
+      ],
+      "questions": [
+        { "q": "Why do some people think museums are unnecessary?", "options": ["Tickets are expensive", "Images are available online", "They are too crowded", "They close early"], "answer": 1 },
+        { "q": "What can an original object create, according to the text?", "options": ["A strong emotional connection", "Confusion", "Boredom", "Higher prices"], "answer": 0 },
+        { "q": "What do museums do behind the scenes?", "options": ["Sell artworks", "Research and conservation", "Build websites", "Train guides"], "answer": 1 },
+        { "q": "The word 'obsolete' means…", "options": ["popular", "out of date", "expensive", "modern"], "answer": 1 }
+      ]
+    },
+    {
+      "id": "p20", "title": "Press release: merger", "cefr": "C1", "tags": ["toeic"],
+      "s": [
+        ["Norland Foods and Bayview Organics today announced an agreement to merge.", "Hôm nay, Norland Foods và Bayview Organics công bố thỏa thuận sáp nhập."],
+        ["The combined company will operate under the name Norland Bayview and employ more than 4,000 people.", "Công ty sau sáp nhập sẽ hoạt động dưới tên Norland Bayview với hơn 4.000 nhân viên."],
+        ["The merger is expected to be completed in the third quarter, subject to regulatory approval.", "Thương vụ dự kiến hoàn tất vào quý ba, tùy thuộc phê duyệt của cơ quan quản lý."],
+        ["Bayview's chief executive, Laura Chen, will become president of the new organic division.", "Giám đốc điều hành của Bayview, bà Laura Chen, sẽ trở thành chủ tịch bộ phận hữu cơ mới."],
+        ["Both companies stated that no job cuts are planned at this stage.", "Cả hai công ty cho biết hiện chưa có kế hoạch cắt giảm nhân sự."]
+      ],
+      "questions": [
+        { "q": "What is the name of the new company?", "options": ["Norland Foods", "Bayview Organics", "Norland Bayview", "Chen Organics"], "answer": 2 },
+        { "q": "When is the merger expected to be completed?", "options": ["Next week", "In the third quarter", "Next year", "It is already complete"], "answer": 1 },
+        { "q": "What will Laura Chen's new role be?", "options": ["CEO of the combined company", "President of the organic division", "Head of HR", "She will retire"], "answer": 1 },
+        { "q": "What is said about jobs?", "options": ["4,000 jobs will be cut", "No job cuts are planned now", "New staff will be hired", "Salaries will rise"], "answer": 1 }
+      ]
+    },
+    {
+      "id": "p21", "title": "Email: meeting rescheduled", "cefr": "B2", "tags": ["toeic"],
+      "s": [
+        ["Dear team, I am writing to let you know that Tuesday's project meeting has been rescheduled.", "Gửi cả nhóm, tôi viết thư này để thông báo rằng cuộc họp dự án hôm thứ Ba đã được dời lịch."],
+        ["Due to a conflict with the client visit, it will now take place on Wednesday at 2 p.m. in Conference Room B.", "Do trùng với buổi khách hàng đến thăm, cuộc họp sẽ diễn ra lúc 2 giờ chiều thứ Tư tại Phòng họp B."],
+        ["Please bring the latest sales figures and any updates on your assigned tasks.", "Vui lòng mang theo số liệu bán hàng mới nhất và cập nhật về các nhiệm vụ được giao."],
+        ["If you are unable to attend, let me know by Monday so that I can arrange a video call.", "Nếu không thể tham dự, hãy báo tôi trước thứ Hai để tôi sắp xếp cuộc gọi video."],
+        ["Thank you for your flexibility. Best regards, Minh Tran, Project Manager.", "Cảm ơn mọi người đã linh hoạt. Trân trọng, Trần Minh, Quản lý dự án."]
+      ],
+      "questions": [
+        { "q": "Why was the meeting moved?", "options": ["The manager is sick", "It conflicted with a client visit", "The room was not available", "The team requested it"], "answer": 1, "explainVi": "\"Due to a conflict with the client visit\"." },
+        { "q": "What should team members bring?", "options": ["Their laptops only", "Sales figures and task updates", "A written report on the client", "Nothing"], "answer": 1, "explainVi": "\"bring the latest sales figures and any updates on your assigned tasks\"." },
+        { "q": "What should someone do if they cannot attend?", "options": ["Send a colleague", "Inform the manager by Monday", "Cancel their tasks", "Join without notice"], "answer": 1, "explainVi": "\"let me know by Monday so that I can arrange a video call\"." }
+      ]
+    },
+    {
+      "id": "p22", "title": "Notice: system maintenance", "cefr": "B2", "tags": ["toeic"],
+      "s": [
+        ["Please be advised that the company's email and file servers will be unavailable this Saturday from 10 p.m. to 4 a.m.", "Xin lưu ý rằng máy chủ email và máy chủ tệp của công ty sẽ tạm ngừng hoạt động từ 10 giờ tối thứ Bảy đến 4 giờ sáng."],
+        ["During this time, the IT department will install important security updates.", "Trong thời gian này, phòng CNTT sẽ cài đặt các bản cập nhật bảo mật quan trọng."],
+        ["Employees are asked to save their work and log out of all systems before leaving on Friday.", "Nhân viên được yêu cầu lưu công việc và đăng xuất khỏi mọi hệ thống trước khi về vào thứ Sáu."],
+        ["Any messages sent during the maintenance period will be delivered once the servers are back online.", "Mọi thư gửi trong thời gian bảo trì sẽ được chuyển đi khi máy chủ hoạt động trở lại."],
+        ["For urgent technical problems, please contact the help desk at extension 245.", "Với các sự cố kỹ thuật khẩn cấp, vui lòng liên hệ bộ phận hỗ trợ qua số máy lẻ 245."]
+      ],
+      "questions": [
+        { "q": "What is the purpose of the notice?", "options": ["To announce a new email system", "To inform staff about planned maintenance", "To introduce a new IT manager", "To ask staff to work on Saturday"], "answer": 1, "explainVi": "Thông báo về việc máy chủ tạm ngừng để bảo trì, cài cập nhật bảo mật." },
+        { "q": "What are employees asked to do?", "options": ["Work overtime", "Save their work and log out on Friday", "Change their passwords", "Call the help desk"], "answer": 1, "explainVi": "\"save their work and log out of all systems before leaving on Friday\"." },
+        { "q": "What will happen to emails sent during maintenance?", "options": ["They will be lost", "They will be returned to the sender", "They will be delivered later", "They will be deleted"], "answer": 2, "explainVi": "\"will be delivered once the servers are back online\"." }
+      ]
+    },
+    {
+      "id": "p23", "title": "Reading for pleasure", "cefr": "B2", "tags": ["ielts"],
+      "s": [
+        ["Reading for pleasure is often seen as a hobby, yet research suggests that its benefits go far beyond entertainment.", "Đọc sách để giải trí thường được xem là một sở thích, nhưng nghiên cứu cho thấy lợi ích của nó vượt xa việc giải trí."],
+        ["Children who read regularly tend to develop a wider vocabulary and perform better at school.", "Trẻ em đọc sách thường xuyên có xu hướng có vốn từ phong phú hơn và học tốt hơn ở trường."],
+        ["For adults, reading fiction has been linked to greater empathy, as it allows people to see the world through other eyes.", "Với người lớn, đọc tiểu thuyết được cho là giúp tăng sự đồng cảm, vì nó cho phép con người nhìn thế giới qua đôi mắt người khác."],
+        ["Reading before bed can also reduce stress, provided that it is done with a printed book rather than a bright screen.", "Đọc trước khi ngủ cũng có thể giảm căng thẳng, với điều kiện là đọc sách in thay vì màn hình sáng."],
+        ["Despite these advantages, surveys show that the number of people who read for fun is falling in many countries.", "Bất chấp những lợi ích này, các khảo sát cho thấy số người đọc sách để giải trí đang giảm ở nhiều quốc gia."]
+      ],
+      "questions": [
+        { "q": "According to the passage, what is one benefit for children?", "options": ["They sleep longer", "They develop a wider vocabulary", "They make more friends", "They watch less TV"], "answer": 1, "explainVi": "\"develop a wider vocabulary and perform better at school\"." },
+        { "q": "Why might reading fiction increase empathy?", "options": ["It is relaxing", "It lets people see the world from other perspectives", "It improves memory", "It is a social activity"], "answer": 1, "explainVi": "\"allows people to see the world through other eyes\"." },
+        { "q": "What trend do surveys show?", "options": ["More people read e-books", "Reading for fun is declining", "Children read more than adults", "People read mostly at night"], "answer": 1, "explainVi": "\"the number of people who read for fun is falling\"." }
+      ]
+    },
+    {
+      "id": "p24", "title": "Microplastics in the ocean", "cefr": "C1", "tags": ["ielts"],
+      "s": [
+        ["Microplastics are tiny pieces of plastic, less than five millimetres long, that are now found in almost every part of the ocean.", "Vi nhựa là những mảnh nhựa nhỏ dài dưới năm milimét, hiện có mặt ở hầu hết mọi nơi trong đại dương."],
+        ["Some are produced deliberately, for example in cosmetics, while most result from larger plastic items breaking down over time.", "Một số được sản xuất có chủ đích, chẳng hạn trong mỹ phẩm, còn phần lớn là do các vật dụng nhựa lớn hơn bị phân rã theo thời gian."],
+        ["Because they are so small, they are easily swallowed by fish and other marine animals, and can therefore enter the human food chain.", "Vì quá nhỏ, chúng dễ bị cá và các loài sinh vật biển khác nuốt phải, và do đó có thể đi vào chuỗi thức ăn của con người."],
+        ["Scientists are still uncertain about the long-term effects on human health, but early studies have raised serious concerns.", "Các nhà khoa học vẫn chưa chắc chắn về tác động lâu dài đối với sức khỏe con người, nhưng các nghiên cứu ban đầu đã gây ra những lo ngại nghiêm trọng."],
+        ["Several countries have banned microbeads in cosmetics, yet experts argue that reducing single-use plastics is the only lasting solution.", "Một số quốc gia đã cấm hạt vi nhựa trong mỹ phẩm, nhưng các chuyên gia cho rằng giảm nhựa dùng một lần mới là giải pháp lâu dài duy nhất."]
+      ],
+      "questions": [
+        { "q": "Where do most microplastics come from?", "options": ["Cosmetics", "Larger plastic items breaking down", "Fishing nets only", "Factories near the sea"], "answer": 1, "explainVi": "\"most result from larger plastic items breaking down over time\"." },
+        { "q": "How can microplastics reach humans?", "options": ["Through the air", "Through the food chain", "Through drinking tap water only", "They cannot reach humans"], "answer": 1, "explainVi": "\"can therefore enter the human food chain\"." },
+        { "q": "What do experts see as the only lasting solution?", "options": ["Banning microbeads", "Cleaning the ocean", "Reducing single-use plastics", "Eating less fish"], "answer": 2, "explainVi": "\"reducing single-use plastics is the only lasting solution\"." }
+      ]
+    },
+    {
+      "id": "p25", "title": "The gig economy", "cefr": "C1", "tags": ["ielts"],
+      "s": [
+        ["The term \"gig economy\" refers to a labour market in which short-term, flexible jobs replace permanent employment.", "Thuật ngữ \"nền kinh tế việc làm tự do\" chỉ thị trường lao động trong đó các công việc ngắn hạn, linh hoạt thay thế cho việc làm cố định."],
+        ["Delivery riders, ride-sharing drivers and online freelancers are typical examples of gig workers.", "Người giao hàng, tài xế xe công nghệ và người làm tự do trực tuyến là những ví dụ điển hình về lao động tự do."],
+        ["Supporters argue that such work offers freedom, allowing people to choose when and how much they work.", "Những người ủng hộ cho rằng loại công việc này mang lại sự tự do, cho phép người lao động chọn làm lúc nào và làm bao nhiêu."],
+        ["Critics, however, point out that gig workers often lack job security, health insurance and paid holidays.", "Tuy nhiên, những người phản đối chỉ ra rằng lao động tự do thường thiếu sự ổn định việc làm, bảo hiểm y tế và ngày nghỉ có lương."],
+        ["As a result, several governments are now debating new laws to give these workers basic protection without removing their flexibility.", "Vì vậy, một số chính phủ đang thảo luận luật mới nhằm bảo vệ cơ bản cho những người lao động này mà không làm mất đi tính linh hoạt."]
+      ],
+      "questions": [
+        { "q": "What is the main feature of the gig economy?", "options": ["Permanent office jobs", "Short-term, flexible work", "Government employment", "Factory work"], "answer": 1, "explainVi": "\"short-term, flexible jobs replace permanent employment\"." },
+        { "q": "What do critics say gig workers often lack?", "options": ["Freedom", "Customers", "Job security and benefits", "Technology"], "answer": 2, "explainVi": "\"lack job security, health insurance and paid holidays\"." },
+        { "q": "What are some governments doing?", "options": ["Banning gig work", "Debating laws to protect gig workers", "Hiring gig workers", "Reducing taxes for companies"], "answer": 1, "explainVi": "\"debating new laws to give these workers basic protection\"." }
+      ]
+    }
+  ]
+}

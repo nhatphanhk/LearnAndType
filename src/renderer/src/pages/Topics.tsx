@@ -41,6 +41,9 @@ export default function Topics(): ReactNode {
         }
         actions={
           <>
+            <Link to="/browse">
+              <Button>🗂️ Duyệt theo nhóm</Button>
+            </Link>
             <Link to="/packs">
               <Button>🎯 Luyện thi TOEIC / IELTS{packTopicCount > 0 && ` (${packTopicCount} chủ đề)`}</Button>
             </Link>
