@@ -17,6 +17,7 @@ import {
   uninstallPack,
   moveWords,
   recordAttempt,
+  resetCopyOnlyProgress,
   resetProgress,
   startSession,
   updateWord
@@ -50,17 +51,26 @@ describe('recordAttempt', () => {
       { sessionId: sid, word, mode: 'copy', correct: true, hinted: false, errors: 0, durationMs: 2000 },
       NOW
     )
-    expect(r1.learned).toBe(true)
+    // Chép chưa tính là đã học
+    expect(r1.learned).toBe(false)
+    expect((await db.progress.get('animals:cat'))?.box).toBe(0)
+
+    // Kiểm tra lần đầu → đã học (hộp 1)
+    const r2 = await recordAttempt(
+      { sessionId: sid, word, mode: 'recall', correct: true, hinted: false, errors: 0, durationMs: 1500 },
+      NOW
+    )
+    expect(r2.learned).toBe(true)
     expect((await db.progress.get('animals:cat'))?.box).toBe(1)
 
     // Ngày hôm sau ôn đúng → hộp 2
-    const r2 = await recordAttempt(
+    const r3 = await recordAttempt(
       { sessionId: sid, word, mode: 'recall', correct: true, hinted: false, errors: 0, durationMs: 1500 },
       NOW + DAY_MS
     )
-    expect(r2.promoted).toBe(true)
+    expect(r3.promoted).toBe(true)
     expect((await db.progress.get('animals:cat'))?.box).toBe(2)
-    expect(await db.attempts.count()).toBe(2)
+    expect(await db.attempts.count()).toBe(3)
     expect(await discardSessionIfEmpty(sid)).toBe(false)
   })
 
@@ -90,10 +100,29 @@ describe('recordAttempt', () => {
     expect(ok.answer).toBeUndefined()
     expect(ok.wrongKeys).toBeUndefined()
     const p = (await db.progress.get('animals:cat'))!
-    // Only copied, never tested → new FSRS card: a wrong answer is not a "lapse"
-    expect(p.fsrsState).toBeDefined()
-    expect(p.lapses).toBe(0)
+    // Chỉ mới chép → lần kiểm tra đầu (dù sai) là lần học: vào hộp 1, chưa phải "lapse"
     expect(p.box).toBe(1)
+    expect(p.wrong).toBe(1)
+    expect(p.lapses ?? 0).toBe(0)
+  })
+
+  it('dọn từ chỉ mới chép (dữ liệu cũ) về "chưa học", chạy một lần', async () => {
+    const base = { topicId: 't', lastSeenAt: NOW, masteredAt: null }
+    await db.progress.bulkPut([
+      // Dữ liệu cũ: lượt Chép từng đưa lên hộp 1
+      { ...base, wordId: 'copied', box: 1, status: 'learning', correct: 0, wrong: 0, nextReviewAt: NOW + DAY_MS, firstLearnedAt: NOW },
+      { ...base, wordId: 'tested', box: 1, status: 'learning', correct: 0, wrong: 1, nextReviewAt: NOW + DAY_MS, firstLearnedAt: NOW },
+      { ...base, wordId: 'known', box: 3, status: 'learning', correct: 2, wrong: 0, nextReviewAt: NOW + DAY_MS, firstLearnedAt: NOW }
+    ])
+    expect(await resetCopyOnlyProgress()).toBe(1)
+    expect(await db.progress.get('copied')).toMatchObject({ box: 0, status: 'new', firstLearnedAt: null, nextReviewAt: NOW })
+    expect((await db.progress.get('tested'))?.box).toBe(1)
+    expect((await db.progress.get('known'))?.box).toBe(3)
+
+    // Lần sau không chạy lại
+    await db.progress.update('tested', { wrong: 0 })
+    expect(await resetCopyOnlyProgress()).toBe(0)
+    expect((await db.progress.get('tested'))?.box).toBe(1)
   })
 
   it('xóa phiên rỗng', async () => {

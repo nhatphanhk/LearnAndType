@@ -2,7 +2,7 @@ import { useEffect, useState, type ReactNode } from 'react'
 import { HashRouter, NavLink, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { db } from './db/schema'
-import { ensureSeed } from './db/repo'
+import { ensureSeed, resetCopyOnlyProgress } from './db/repo'
 import { syncBuiltinTexts } from './db/textRepo'
 import { ensureSampleNotes } from './db/noteRepo'
 import { loadTextSets } from './data/texts'
@@ -174,6 +174,7 @@ export default function App(): ReactNode {
 
   useEffect(() => {
     ensureSeed()
+      .then(resetCopyOnlyProgress)
       .then(async () => {
         // Câu & đoạn văn soạn sẵn + sổ tay mẫu: lỗi ở đây không chặn mở app
         try {

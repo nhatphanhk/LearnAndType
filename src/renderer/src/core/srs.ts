@@ -86,7 +86,9 @@ function withBox<T extends SrsFields>(p: T, box: number, now: number): T {
 
 /**
  * Cập nhật tiến độ một từ sau một lượt gõ.
- * - Chế độ Chép: chỉ đánh dấu đã học (hộp 0 → 1), không thăng hạng.
+ * - Chế độ Chép: chỉ ghi nhận đã gặp — không tính là đã học, không lên hộp
+ *   (thoát giữa chừng sau pha Chép thì từ vẫn là từ mới, không vào Ôn tập).
+ * - Lượt kiểm tra đầu tiên của từ mới (đúng hay sai) → đã học (hộp 0 → 1).
  * - Nhớ/Nghe/Điền: đúng, không gợi ý và đã đến hạn → lên hộp; sai → về hộp 1;
  *   đúng khi chưa đến hạn → chỉ ghi nhận (chống học dồn).
  */
@@ -97,14 +99,14 @@ export function applyReview(prev: WordProgress, input: ReviewInput, now: number)
   let promoted = false
   let demoted = false
 
+  if (input.mode === 'copy') {
+    return { progress: p, learned, promoted, demoted }
+  }
+
   if (wasNew) {
     p = withBox(p, 1, now)
     p.firstLearnedAt = p.firstLearnedAt ?? now
     learned = true
-  }
-
-  if (input.mode === 'copy') {
-    return { progress: p, learned, promoted, demoted }
   }
 
   if (!input.correct) {

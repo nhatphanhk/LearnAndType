@@ -267,6 +267,30 @@ export async function recordAttempt(input: AttemptInput, now = Date.now()): Prom
   })
 }
 
+const COPY_ONLY_FIX_KEY = 'fixCopyOnlyLearned'
+
+/**
+ * Dọn một lần dữ liệu cũ: trước đây lượt Chép đã đưa từ mới lên hộp 1 nên từ chỉ mới chép
+ * (thoát bài học giữa chừng) vẫn vào Ôn tập. Lượt Chép không đổi đúng/sai, còn mọi lượt
+ * kiểm tra đều đổi → hộp 1 mà chưa đúng/sai lần nào = chỉ mới chép → đưa về "chưa học".
+ * Trả về số từ đã đặt lại.
+ */
+export async function resetCopyOnlyProgress(): Promise<number> {
+  return db.transaction('rw', [db.progress, db.meta], async () => {
+    if (await getMeta<boolean>(COPY_ONLY_FIX_KEY, false)) return 0
+    const stale = await db.progress
+      .where('box')
+      .equals(1)
+      .filter((p) => p.correct === 0 && p.wrong === 0 && p.stability === undefined)
+      .toArray()
+    await db.progress.bulkPut(
+      stale.map((p) => ({ ...p, box: 0, status: 'new' as const, nextReviewAt: p.lastSeenAt, firstLearnedAt: null, masteredAt: null }))
+    )
+    await setMeta(COPY_ONLY_FIX_KEY, true)
+    return stale.length
+  })
+}
+
 /* ----------------------------------- Chủ đề ----------------------------------- */
 
 export interface TopicInput {

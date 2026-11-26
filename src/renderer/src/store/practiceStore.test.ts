@@ -71,6 +71,40 @@ describe('practice store', () => {
     expect(await db.attempts.count()).toBe(5)
   })
 
+  it('kết thúc giữa chừng sau pha Chép: từ chưa kiểm tra không vào Ôn tập', async () => {
+    const words = (await db.words.where('topicId').equals('animals').limit(2).toArray()) as Word[]
+    await s().start('lesson', 'animals', words)
+    for (let i = 0; i < 2; i++) {
+      await typeWord(currentWord(s())!.word)
+      await s().submit()
+    }
+    expect(currentItem(s())!.mode).toBe('recall')
+    await s().finish()
+
+    expect(s().status).toBe('finished')
+    expect(await db.progress.where('box').above(0).count()).toBe(0)
+    const session = (await db.sessions.toArray())[0]
+    expect(session.newWordsLearned).toBe(0)
+  })
+
+  it('kết thúc sau khi kiểm tra 1 từ: chỉ từ đó được tính đã học', async () => {
+    const words = (await db.words.where('topicId').equals('animals').limit(2).toArray()) as Word[]
+    await s().start('lesson', 'animals', words)
+    for (let i = 0; i < 2; i++) {
+      await typeWord(currentWord(s())!.word)
+      await s().submit()
+    }
+    const tested = currentWord(s())!
+    await typeWord(tested.word)
+    await s().submit()
+    expect(s().lastCorrect).toBe(true)
+    await s().finish()
+
+    const learned = await db.progress.where('box').above(0).toArray()
+    expect(learned.map((p) => p.wordId)).toEqual([tested.id])
+    expect((await db.sessions.toArray())[0].newWordsLearned).toBe(1)
+  })
+
   it('Enter khi chép chưa đúng thì rung, không ghi nhận', async () => {
     const words = (await db.words.where('topicId').equals('food').limit(1).toArray()) as Word[]
     await s().start('copy', 'food', words)
