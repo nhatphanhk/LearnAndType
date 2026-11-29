@@ -1,5 +1,17 @@
 import Dexie, { type EntityTable } from 'dexie'
-import type { Attempt, MetaEntry, Session, StoredImage, Topic, Word, WordProgress } from '@/types'
+import type {
+  Attempt,
+  MetaEntry,
+  Note,
+  Session,
+  StoredImage,
+  TextAttempt,
+  TextItem,
+  TextProgress,
+  Topic,
+  Word,
+  WordProgress
+} from '@/types'
 
 export class LearnDB extends Dexie {
   topics!: EntityTable<Topic, 'id'>
@@ -9,6 +21,10 @@ export class LearnDB extends Dexie {
   sessions!: EntityTable<Session, 'id'>
   attempts!: EntityTable<Attempt, 'id'>
   meta!: EntityTable<MetaEntry, 'key'>
+  texts!: EntityTable<TextItem, 'id'>
+  textProgress!: EntityTable<TextProgress, 'textId'>
+  textAttempts!: EntityTable<TextAttempt, 'id'>
+  notes!: EntityTable<Note, 'id'>
 
   constructor(name = 'learn-and-type') {
     super(name)
@@ -25,6 +41,13 @@ export class LearnDB extends Dexie {
     this.version(2).stores({
       topics: 'id, order, packId',
       words: 'id, topicId, word, packId, *tags, cefr'
+    })
+    // v3: câu & đoạn văn (nghe – chép, gõ chép, dịch, đọc hiểu) + sổ tay ghi chú
+    this.version(3).stores({
+      texts: 'id, kind, setId, cefr, *tags, createdAt',
+      textProgress: 'textId, nextReviewAt, box',
+      textAttempts: '++id, sessionId, textId, at, mode',
+      notes: 'id, updatedAt, *tags, *links'
     })
   }
 }

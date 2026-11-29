@@ -1,4 +1,4 @@
-import type { Attempt } from '@/types'
+import type { Attempt, TextAttempt } from '@/types'
 
 /** XP của một lượt gõ: Chép +2, Nhớ/Nghe/Điền +10; dùng gợi ý chỉ được một nửa; sai = 0. */
 export function attemptXp(a: Pick<Attempt, 'correct' | 'hinted' | 'mode'>): number {
@@ -10,6 +10,22 @@ export function attemptXp(a: Pick<Attempt, 'correct' | 'hinted' | 'mode'>): numb
 export function totalXp(attempts: Iterable<Pick<Attempt, 'correct' | 'hinted' | 'mode'>>): number {
   let xp = 0
   for (const a of attempts) xp += attemptXp(a)
+  return xp
+}
+
+/**
+ * XP của một lượt luyện câu / đoạn văn: câu đúng ≥ 90% được +15 (dịch +20); câu hỏi đọc hiểu đúng +10;
+ * còn lại được 1/5 theo độ chính xác.
+ */
+export function textAttemptXp(a: Pick<TextAttempt, 'mode' | 'accuracy' | 'correct'>): number {
+  if (a.mode === 'reading') return a.correct ? 10 : 0
+  const base = a.mode === 'translate' ? 20 : 15
+  return a.correct ? base : Math.floor((base * Math.max(0, a.accuracy)) / 500)
+}
+
+export function totalTextXp(attempts: Iterable<Pick<TextAttempt, 'mode' | 'accuracy' | 'correct'>>): number {
+  let xp = 0
+  for (const a of attempts) xp += textAttemptXp(a)
   return xp
 }
 

@@ -5,7 +5,7 @@ import type { ExamEntry } from './examClassify'
 import type { Cefr } from '@/types'
 
 /** Số từ tối đa của một cụm để tra nguyên cụm (ví dụ "look forward to"). */
-const MAX_PHRASE_WORDS = 4
+const MAX_PHRASE_WORDS = 7
 
 /**
  * Lấy từ hoặc cụm từ tiếng Anh cần tra từ chữ đã copy:
@@ -131,6 +131,8 @@ export interface WordInfo {
   collocations: string[]
   family: string[]
   examples: { en: string; vi?: string }[]
+  /** Định nghĩa tiếng Anh: của gói (soạn sẵn) trước, không có thì nghĩa đầu tiên trong từ điển. */
+  definition?: string
 }
 
 function uniq(list: readonly (string | undefined)[], exclude: string, max = MAX_ITEMS): string[] {
@@ -162,12 +164,14 @@ export function buildWordInfo(src: WordInfoSources): WordInfo {
   addEx(pack?.example, pack?.exampleVi)
   for (const s of ai?.senses ?? []) addEx(s.example, s.exampleVi)
   for (const s of senses) for (const d of s.definitions) addEx(d.example)
+  const definition = pack?.definition?.trim() || senses[0]?.definitions[0]?.definition?.trim()
   return {
     synonyms: uniq([...(pack?.synonyms ?? []), ...senses.flatMap((s) => s.synonyms)], word),
     antonyms: uniq(senses.flatMap((s) => s.antonyms), word),
     collocations: uniq([...(pack?.collocations ?? []), ...(ai?.collocations ?? []).map((c) => c.en)], word),
     family: uniq([...(pack?.family ?? []), ...(ai?.family ?? []).map((f) => f.word)], word),
-    examples: examples.slice(0, MAX_ITEMS)
+    examples: examples.slice(0, MAX_ITEMS),
+    ...(definition ? { definition } : {})
   }
 }
 
@@ -177,6 +181,7 @@ export interface WordExtras {
   family?: string[]
   cefr?: Cefr
   tags?: string[]
+  definitionEn?: string
 }
 
 /** Thông tin mở rộng lưu kèm từ khi thêm từ popup (bỏ mục rỗng). */
@@ -187,5 +192,6 @@ export function extrasForSave(info: WordInfo, exam?: Pick<ExamEntry, 'cefr' | 'e
   if (info.family.length) out.family = info.family
   if (exam?.cefr) out.cefr = exam.cefr
   if (exam?.exams.length) out.tags = [...exam.exams]
+  if (info.definition) out.definitionEn = info.definition
   return out
 }

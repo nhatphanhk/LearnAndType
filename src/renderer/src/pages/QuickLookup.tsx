@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { QuickNoteModal } from '@/components/NoteLinks'
 import { autofillRows, isAbort, lookupDictionaryCached, type DictEntry } from '@/core/lookup'
 import { buildClassifier, buildTargetOptions, newTarget, targetKey, FALLBACK_TOPIC_NAME, type Target } from '@/core/classify'
 import { loadWordnetTopics, type WordnetTopics } from '@/core/wordnet'
@@ -37,6 +38,7 @@ export default function QuickLookup(): ReactNode {
   const [customName, setCustomName] = useState('')
   const [error, setError] = useState('')
   const [saving, setSaving] = useState(false)
+  const [noting, setNoting] = useState(false)
   /** Mục từ điển đầy đủ (nhiều nghĩa, đồng/trái nghĩa, audio). */
   const [dict, setDict] = useState<DictEntry | null>(null)
   const [ai, setAi] = useState<AiExplanation | null>(null)
@@ -330,7 +332,19 @@ export default function QuickLookup(): ReactNode {
             aria-label="Từ cần tra"
           />
           <Button type="submit">Tra</Button>
+          {status !== 'idle' && row.word && (
+            <Button onClick={() => setNoting(true)} title="Ghi chú về từ này vào sổ tay">
+              🗒️
+            </Button>
+          )}
         </form>
+        <QuickNoteModal
+          open={noting}
+          onClose={() => setNoting(false)}
+          title={`Từ: ${row.word}`}
+          tags={['từ vựng']}
+          body={`[[${row.word}]] — ${row.meaningVi}${row.example ? `\n\n> ${row.example}` : ''}\n\n`}
+        />
 
         {status === 'idle' && (
           <p className="mt-6 text-center text-sm text-slate-500">

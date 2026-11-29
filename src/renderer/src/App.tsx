@@ -2,7 +2,10 @@ import { useEffect, useState, type ReactNode } from 'react'
 import { HashRouter, NavLink, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { db } from './db/schema'
-import { ensureSeed } from './db/repo'
+import { ensureSeed, resetCopyOnlyProgress } from './db/repo'
+import { syncBuiltinTexts } from './db/textRepo'
+import { ensureSampleNotes } from './db/noteRepo'
+import { loadTextSets } from './data/texts'
 import { useSettings } from './store/settingsStore'
 import { useNow } from './hooks/useData'
 import { Toaster } from './components/Toast'
@@ -21,6 +24,10 @@ import QuickLookup from './pages/QuickLookup'
 import Games from './pages/Games'
 import Achievements from './pages/Achievements'
 import Packs from './pages/Packs'
+import Texts from './pages/Texts'
+import TextPractice from './pages/TextPractice'
+import Notes from './pages/Notes'
+import Browse from './pages/Browse'
 import { useAchievementWatcher } from './hooks/useGamification'
 
 function useThemeClass(): void {
@@ -41,12 +48,15 @@ function useThemeClass(): void {
 const NAV = [
   { to: '/', label: 'Tổng quan', icon: '🏠' },
   { to: '/topics', label: 'Chủ đề', icon: '📚' },
+  { to: '/browse', label: 'Duyệt theo nhóm', icon: '🗂️' },
   { to: '/packs', label: 'Luyện thi', icon: '🎯' },
   { to: '/typing', label: 'Gõ chữ', icon: '🔤' },
+  { to: '/reading', label: 'Câu & đoạn văn', icon: '📖' },
   { to: '/review', label: 'Ôn tập', icon: '🔁' },
   { to: '/games', label: 'Trò chơi', icon: '🎮' },
   { to: '/stats', label: 'Thống kê', icon: '📈' },
   { to: '/achievements', label: 'Thành tích', icon: '🏆' },
+  { to: '/notes', label: 'Ghi chú', icon: '🗒️' },
   { to: '/manage', label: 'Từ vựng của tôi', icon: '✍️' },
   { to: '/settings', label: 'Cài đặt', icon: '⚙️' }
 ]
@@ -56,6 +66,15 @@ function Sidebar(): ReactNode {
   const due = useLiveQuery(
     () =>
       db.progress
+        .where('nextReviewAt')
+        .belowOrEqual(now)
+        .filter((p) => p.box > 0)
+        .count(),
+    [now]
+  )
+  const dueTexts = useLiveQuery(
+    () =>
+      db.textProgress
         .where('nextReviewAt')
         .belowOrEqual(now)
         .filter((p) => p.box > 0)
@@ -91,6 +110,11 @@ function Sidebar(): ReactNode {
             {n.to === '/review' && !!due && (
               <span className="rounded-full bg-amber-500 px-2 py-0.5 text-xs font-semibold text-white">{due}</span>
             )}
+            {n.to === '/reading' && !!dueTexts && (
+              <span className="rounded-full bg-amber-500 px-2 py-0.5 text-xs font-semibold text-white" title="Bài cần ôn">
+                {dueTexts}
+              </span>
+            )}
           </NavLink>
         ))}
       </nav>
@@ -111,7 +135,7 @@ function DesktopBridge(): null {
 
 function Shell(): ReactNode {
   const location = useLocation()
-  const fullscreen = location.pathname === '/practice'
+  const fullscreen = location.pathname === '/practice' || location.pathname === '/reading/practice'
   return (
     <div className="flex h-full">
       {!fullscreen && <Sidebar />}
@@ -121,9 +145,14 @@ function Shell(): ReactNode {
             <Route path="/" element={<Dashboard />} />
             <Route path="/topics" element={<Topics />} />
             <Route path="/topics/:id" element={<TopicDetail />} />
+            <Route path="/browse" element={<Browse />} />
             <Route path="/packs" element={<Packs />} />
             <Route path="/typing" element={<TextTyping />} />
             <Route path="/practice" element={<Practice />} />
+            <Route path="/reading" element={<Texts />} />
+            <Route path="/reading/practice" element={<TextPractice />} />
+            <Route path="/notes" element={<Notes />} />
+            <Route path="/notes/:id" element={<Notes />} />
             <Route path="/review" element={<Review />} />
             <Route path="/stats" element={<Stats />} />
             <Route path="/games" element={<Games />} />
@@ -145,7 +174,17 @@ export default function App(): ReactNode {
 
   useEffect(() => {
     ensureSeed()
-      .then(() => setState('ready'))
+      .then(resetCopyOnlyProgress)
+      .then(async () => {
+        // Câu & đoạn văn soạn sẵn + sổ tay mẫu: lỗi ở đây không chặn mở app
+        try {
+          await syncBuiltinTexts(await loadTextSets())
+          await ensureSampleNotes((await import('./data/sampleNotes')).SAMPLE_NOTES)
+        } catch (e) {
+          console.error(e)
+        }
+        setState('ready')
+      })
       .catch((e: unknown) => setState({ error: e instanceof Error ? e.message : String(e) }))
   }, [])
 

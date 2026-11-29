@@ -9,10 +9,12 @@ export const CSV_COLUMNS = [
   'emoji',
   'example',
   'exampleVi',
+  'definition',
   'imageUrl'
 ] as const
 
 export type CsvWord = Pick<Word, 'word' | 'meaningVi' | 'ipa' | 'partOfSpeech' | 'emoji' | 'example' | 'exampleVi'> & {
+  definitionEn?: string
   imageUrl?: string
   /** Tên chủ đề ghi trong file (cột `topic` / `chủ đề`) — dùng khi phân loại, không lưu vào từ. */
   topic?: string
@@ -53,6 +55,11 @@ const ALIASES: Record<string, keyof CsvWord> = {
   exampletranslation: 'exampleVi',
   dichvidu: 'exampleVi',
   'dịchvídụ': 'exampleVi',
+  definition: 'definitionEn',
+  definitionen: 'definitionEn',
+  englishdefinition: 'definitionEn',
+  dinhnghia: 'definitionEn',
+  'địnhnghĩa': 'definitionEn',
   imageurl: 'imageUrl',
   image: 'imageUrl',
   anh: 'imageUrl',
@@ -107,6 +114,7 @@ export function rowCollector(
     seen.add(key)
     const imageUrl = (r.imageUrl ?? '').trim()
     const topic = (r.topic ?? '').trim().replace(/\s+/g, ' ')
+    const definitionEn = (r.definitionEn ?? '').trim()
     rows.push({
       word,
       meaningVi,
@@ -115,6 +123,7 @@ export function rowCollector(
       emoji: (r.emoji ?? '').trim(),
       example: (r.example ?? '').trim(),
       exampleVi: (r.exampleVi ?? '').trim(),
+      ...(definitionEn ? { definitionEn } : {}),
       ...(imageUrl ? { imageUrl } : {}),
       ...(topic ? { topic } : {})
     })
@@ -188,6 +197,7 @@ export function wordsToCsv(words: readonly Word[]): string {
     w.emoji,
     w.example,
     w.exampleVi,
+    w.definitionEn ?? '',
     w.imageUrl ?? ''
   ])
   // BOM để Excel mở đúng tiếng Việt

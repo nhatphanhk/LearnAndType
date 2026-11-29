@@ -12,9 +12,16 @@ import { transport } from './transport'
 import { nature } from './nature'
 import { sports } from './sports'
 import { clothes } from './clothes'
+import { colors } from './colors'
+import { emotions } from './emotions'
+import { time } from './time'
+import { city } from './city'
+import { technology } from './technology'
+import { routines } from './routines'
+import { BUILTIN_DEFINITIONS } from './definitions'
 
 /** Tăng khi thay đổi dữ liệu có sẵn để app tự cập nhật lại khi khởi động. */
-export const BUILTIN_VERSION = 1
+export const BUILTIN_VERSION = 2
 
 export const BUILTIN_TOPICS: BuiltinTopic[] = [
   animals,
@@ -28,7 +35,13 @@ export const BUILTIN_TOPICS: BuiltinTopic[] = [
   transport,
   nature,
   sports,
-  clothes
+  clothes,
+  colors,
+  emotions,
+  time,
+  city,
+  technology,
+  routines
 ]
 
 export function slugify(s: string): string {
@@ -65,6 +78,7 @@ export function builtinEntities(createdAt = 0): { topics: Topic[]; words: Word[]
         emoji,
         example,
         exampleVi,
+        ...(BUILTIN_DEFINITIONS[word.toLowerCase()] ? { definitionEn: BUILTIN_DEFINITIONS[word.toLowerCase()] } : {}),
         isBuiltIn: true,
         createdAt: createdAt + i
       })

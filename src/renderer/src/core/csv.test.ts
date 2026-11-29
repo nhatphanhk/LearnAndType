@@ -87,3 +87,14 @@ describe('parseClassificationCsv', () => {
     expect(parseClassificationCsv('').size).toBe(0)
   })
 })
+
+describe('cột định nghĩa tiếng Anh', () => {
+  it('đọc cột definition (và tên cột tiếng Việt) rồi xuất lại', () => {
+    const r = parseWordsCsv('word,meaning,definition\ncat,con mèo,a small pet animal\n')
+    expect(r.rows[0].definitionEn).toBe('a small pet animal')
+    expect(parseWordsCsv('từ,nghĩa,định nghĩa\ndog,con chó,a pet that barks\n').rows[0].definitionEn).toBe('a pet that barks')
+    const out = wordsToCsv([{ ...(r.rows[0] as unknown as Word), id: 'x', topicId: 't', isBuiltIn: false, createdAt: 0 }])
+    expect(out).toContain('definition')
+    expect(out).toContain('a small pet animal')
+  })
+})

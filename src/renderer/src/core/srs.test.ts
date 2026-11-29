@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { Rating, State } from 'ts-fsrs'
-import { applyReview, boxForInterval, DAY_MS, dueAfterDays, gradeFor, MASTERED_BOX, newProgress, startOfDay, statusForBox, toCard } from './srs'
+import { applyReview, boxForInterval, DAY_MS, dueAfterDays, gradeFor, isDue, MASTERED_BOX, newProgress, startOfDay, statusForBox, toCard } from './srs'
 import type { WordProgress } from '@/types'
 
 const NOW = new Date(2026, 10, 16, 20, 0, 0).getTime()
@@ -24,8 +24,18 @@ describe('dueAfterDays', () => {
 })
 
 describe('applyReview', () => {
-  it('Chép từ mới → hộp 1, đến hạn ngày mai', () => {
+  it('Chép từ mới → chưa tính là đã học, không vào Ôn tập', () => {
     const r = applyReview(newProgress('w', 't', NOW), { mode: 'copy', correct: true, hinted: false }, NOW)
+    expect(r.learned).toBe(false)
+    expect(r.progress.box).toBe(0)
+    expect(r.progress.status).toBe('new')
+    expect(r.progress.firstLearnedAt).toBeNull()
+    expect(isDue(r.progress, NOW + 2 * DAY_MS)).toBe(false)
+  })
+
+  it('Chép rồi kiểm tra lần đầu → đã học (hộp 1), đến hạn ngày mai', () => {
+    const copied = applyReview(newProgress('w', 't', NOW), { mode: 'copy', correct: true, hinted: false }, NOW).progress
+    const r = applyReview(copied, { mode: 'recall', correct: true, hinted: false }, NOW)
     expect(r.learned).toBe(true)
     expect(r.progress.box).toBe(1)
     expect(r.progress.status).toBe('learning')
@@ -147,9 +157,9 @@ describe('FSRS', () => {
     expect(r.progress.correct).toBe(1)
   })
 
-  it('Chép từ mới vẫn chỉ đánh dấu đã học', () => {
+  it('Chép từ mới không đổi lịch ôn', () => {
     const r = applyReview(newProgress('w', 't', NOW), { ...fsrsInput(true), mode: 'copy' }, NOW)
-    expect(r.progress.box).toBe(1)
+    expect(r.progress.box).toBe(0)
     expect(r.progress.stability).toBeUndefined()
   })
 

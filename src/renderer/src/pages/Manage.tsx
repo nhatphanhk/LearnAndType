@@ -123,6 +123,7 @@ const EMPTY_WORD: WordInput = {
   emoji: '',
   example: '',
   exampleVi: '',
+  definitionEn: '',
   imageUrl: ''
 }
 
@@ -135,7 +136,9 @@ function WordForm({
   onSubmit: (v: WordInput, image: Blob | null | undefined) => Promise<void>
   onCancel: () => void
 }): ReactNode {
-  const [v, setV] = useState<WordInput>(initial ? { ...EMPTY_WORD, ...initial, imageUrl: initial.imageUrl ?? '' } : EMPTY_WORD)
+  const [v, setV] = useState<WordInput>(
+    initial ? { ...EMPTY_WORD, ...initial, imageUrl: initial.imageUrl ?? '', definitionEn: initial.definitionEn ?? '' } : EMPTY_WORD
+  )
   // undefined = giữ nguyên, null = xóa, Blob = ảnh mới
   const [image, setImage] = useState<Blob | null | undefined>(undefined)
   const [preview, setPreview] = useState<string | null>(null)
@@ -204,6 +207,14 @@ function WordForm({
       </Field>
       <Field label="Dịch câu ví dụ">
         <input className={inputCls} value={v.exampleVi} onChange={set('exampleVi')} placeholder="Tôi mang máy tính đi làm." />
+      </Field>
+      <Field label="Định nghĩa tiếng Anh" hint="Dùng cho chế độ Định nghĩa → gõ từ. Không nên chứa chính từ đang học.">
+        <input
+          className={inputCls}
+          value={v.definitionEn ?? ''}
+          onChange={set('definitionEn')}
+          placeholder="a small computer that you can carry with you"
+        />
       </Field>
 
       <div className="rounded-xl bg-slate-50 p-4 dark:bg-slate-800/50">

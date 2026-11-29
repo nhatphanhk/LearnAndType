@@ -1,12 +1,13 @@
 import { describe, expect, it } from 'vitest'
 import { builtinEntities, BUILTIN_TOPICS } from './index'
 import { makeCloze } from '@/core/typing'
+import { maskTerm } from '@/core/definitions'
 
 describe('dữ liệu có sẵn', () => {
   const { topics, words } = builtinEntities()
 
-  it('có 12 chủ đề, mỗi chủ đề 20 từ', () => {
-    expect(topics).toHaveLength(12)
+  it('có 18 chủ đề, mỗi chủ đề 20 từ', () => {
+    expect(topics).toHaveLength(18)
     for (const t of BUILTIN_TOPICS) expect(t.words, t.id).toHaveLength(20)
   })
 
@@ -23,6 +24,11 @@ describe('dữ liệu có sẵn', () => {
       expect(w.ipa, w.id).toMatch(/^\/.+\/$/)
       expect(w.exampleVi.trim(), w.id).not.toBe('')
     }
+  })
+
+  it('từ nào cũng có định nghĩa tiếng Anh và định nghĩa không lộ chính từ đó', () => {
+    expect(words.filter((w) => !w.definitionEn?.trim()).map((w) => w.id)).toEqual([])
+    expect(words.filter((w) => maskTerm(w.definitionEn ?? '', w.word) !== w.definitionEn).map((w) => w.id)).toEqual([])
   })
 
   it('câu ví dụ nào cũng chứa từ để dùng cho chế độ Điền vào câu', () => {
