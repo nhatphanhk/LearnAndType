@@ -21,7 +21,7 @@ import { toast } from '@/components/Toast'
 import { Badge, Button, Card, EmptyState, Field, Modal, PageHeader, cx, inputCls } from '@/components/ui'
 import { POS_LABEL, posLabel } from '@/labels'
 import { dateStamp, downloadText, pickFile } from '@/download'
-import { slugify } from '@/data/builtin'
+import { slugify } from '@/core/slug'
 import type { Topic, Word } from '@/types'
 
 const MAX_IMAGE_BYTES = 5 * 1024 * 1024

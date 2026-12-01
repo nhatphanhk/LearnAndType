@@ -1,3 +1,5 @@
+import { LruMap } from './lru'
+
 /**
  * Phân loại từ vựng vào chủ đề bằng Gemini — chỉ dùng cho những từ bộ phân loại offline không đoán được.
  * Gửi lên Google: từ tiếng Anh, nghĩa tiếng Việt, vài định nghĩa (nếu có) và danh sách tên chủ đề.
@@ -424,7 +426,7 @@ export function parseExplanation(text: string): AiExplanation {
   return res
 }
 
-const explainCache = new Map<string, AiExplanation>()
+const explainCache = new LruMap<string, AiExplanation>(100)
 
 /**
  * Giải thích sâu một từ bằng tiếng Việt cho người học (nghĩa, cách dùng, cụm từ, họ từ, phân biệt, lỗi hay gặp, mẹo nhớ).

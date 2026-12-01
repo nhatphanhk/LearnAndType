@@ -2,6 +2,7 @@ import { builtinEntities } from '@/data/builtin'
 import type { CsvWord } from './csv'
 import { lemmaCandidates } from './extract'
 import { makeCloze } from './typing'
+import { LruMap } from './lru'
 
 /**
  * Tự điền thông tin cho từ khi nhập:
@@ -338,8 +339,8 @@ function onlyEmpty(row: CsvWord, data: Partial<CsvWord>): Partial<CsvWord> {
   return patch
 }
 
-const dictCache = new Map<string, DictEntry | null>()
-const transCache = new Map<string, string>()
+const dictCache = new LruMap<string, DictEntry | null>(300)
+const transCache = new LruMap<string, string>(300)
 
 export function clearLookupCache(): void {
   dictCache.clear()
@@ -349,7 +350,7 @@ export function clearLookupCache(): void {
 /** `lookupDictionary` có bộ đệm (kể cả kết quả "không thấy"); lỗi mạng không được đệm. */
 export async function lookupDictionaryCached(word: string, opts: LookupOptions = {}): Promise<DictEntry | null> {
   const key = word.trim().toLowerCase()
-  if (dictCache.has(key)) return dictCache.get(key)!
+  if (dictCache.has(key)) return dictCache.get(key) ?? null
   const entry = await lookupDictionary(word, opts)
   dictCache.set(key, entry)
   return entry

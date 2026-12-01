@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useSyncExternalStore } from 'react'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { db } from '@/db/schema'
 import type { Attempt, Session, Topic, Word, WordProgress } from '@/types'
@@ -26,10 +26,42 @@ export function useSessions(): Session[] | undefined {
   return useLiveQuery(() => db.sessions.orderBy('startedAt').toArray(), [])
 }
 
+/* Đồng hồ dùng chung mỗi phút: một setInterval cho mọi component thay vì mỗi hook một cái. */
+let sharedNow = Date.now()
+const nowListeners = new Set<() => void>()
+let nowTimer: ReturnType<typeof setInterval> | null = null
+
+function subscribeNow(cb: () => void): () => void {
+  nowListeners.add(cb)
+  if (!nowTimer) {
+    sharedNow = Date.now()
+    nowTimer = setInterval(() => {
+      sharedNow = Date.now()
+      for (const l of nowListeners) l()
+    }, 60_000)
+  }
+  return () => {
+    nowListeners.delete(cb)
+    if (nowListeners.size === 0 && nowTimer) {
+      clearInterval(nowTimer)
+      nowTimer = null
+    }
+  }
+}
+
+const getSharedNow = (): number => sharedNow
+
 /** Thời điểm hiện tại, cập nhật định kỳ để số liệu "đến hạn" luôn đúng. */
 export function useNow(intervalMs = 60_000): number {
+  const shared = useSyncExternalStore(subscribeNow, getSharedNow)
+  const custom = useCustomNow(intervalMs === 60_000 ? 0 : intervalMs)
+  return intervalMs === 60_000 ? shared : custom
+}
+
+function useCustomNow(intervalMs: number): number {
   const [now, setNow] = useState(() => Date.now())
   useEffect(() => {
+    if (!intervalMs) return
     const t = setInterval(() => setNow(Date.now()), intervalMs)
     return () => clearInterval(t)
   }, [intervalMs])

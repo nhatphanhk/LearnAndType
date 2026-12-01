@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest'
-import { attemptXp, levelInfo, longestCorrectRun, totalXp, xpForLevel } from './xp'
+import {
+  addAttemptToAgg,
+  attemptXp,
+  emptyAttemptAgg,
+  levelInfo,
+  longestCorrectRun,
+  totalXp,
+  xpForLevel
+} from './xp'
 import { ACHIEVEMENTS, newlyUnlocked, type AchievementContext } from './achievements'
 
 describe('XP', () => {
@@ -55,5 +63,33 @@ describe('achievements', () => {
     const ctx = { ...base, totalSessions: 3, learned: 60, bestWpm: 45 }
     expect(newlyUnlocked(ctx, {}).map((a) => a.id)).toEqual(['first-session', 'learned-50', 'wpm-40'])
     expect(newlyUnlocked(ctx, { 'first-session': 1 }).map((a) => a.id)).toEqual(['learned-50', 'wpm-40'])
+  })
+})
+
+describe('AttemptAgg (cộng dồn tăng dần)', () => {
+  it('khớp với tính lại toàn bộ, kể cả khi cộng thành nhiều đợt', () => {
+    const modes = ['copy', 'recall', 'choice', 'family', 'listen', 'synonym'] as const
+    const attempts = Array.from({ length: 50 }, (_, i) => ({
+      id: i + 1,
+      at: 1000 + i,
+      mode: modes[i % modes.length],
+      correct: i % 7 !== 3,
+      hinted: i % 11 === 5
+    }))
+    const once = emptyAttemptAgg()
+    for (const a of attempts) addAttemptToAgg(once, a)
+    const parts = emptyAttemptAgg()
+    for (const a of attempts.slice(0, 20)) addAttemptToAgg(parts, a)
+    const resumed = { ...parts }
+    for (const a of attempts.slice(20)) addAttemptToAgg(resumed, a)
+    expect(resumed).toEqual(once)
+    expect(once.xp).toBe(totalXp(attempts))
+    expect(once.bestCorrectRun).toBe(longestCorrectRun(attempts))
+    expect(once.count).toBe(50)
+    expect(once.maxId).toBe(50)
+    expect(once.choiceCorrect).toBe(attempts.filter((a) => a.correct && a.mode === 'choice').length)
+    expect(once.drillCorrect).toBe(
+      attempts.filter((a) => a.correct && (a.mode === 'family' || a.mode === 'synonym')).length
+    )
   })
 })

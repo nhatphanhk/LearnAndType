@@ -20,6 +20,60 @@ let tray: Tray | null = null
 let closeToTray = false
 /** Đang thoát thật (từ menu khay) — không chặn sự kiện close nữa. */
 let isQuitting = false
+/** Người dùng đóng hẳn cửa sổ chính (không phải huỷ do ẩn lâu) → thoát app khi hết cửa sổ. */
+let userClosedMain = false
+
+/* ---------------------- Giải phóng RAM khi cửa sổ ẩn lâu ---------------------- */
+
+/** Cửa sổ ẩn quá lâu thì huỷ renderer (~150–250 MB); mở lại sẽ tạo mới. Có thể đổi khi kiểm thử. */
+const IDLE_DESTROY_MS = Number(process.env['LEARNANDTYPE_IDLE_DESTROY_MS']) || 5 * 60_000
+
+/** Huỷ `win` khi nó bị ẩn liên tục quá IDLE_DESTROY_MS. Trả về hàm bắt đầu đếm (cho cửa sổ tạo sẵn ở trạng thái ẩn). */
+function destroyWhenIdle(win: BrowserWindow): () => void {
+  let timer: NodeJS.Timeout | null = null
+  const stop = (): void => {
+    if (timer) clearTimeout(timer)
+    timer = null
+  }
+  const arm = (): void => {
+    stop()
+    timer = setTimeout(() => {
+      timer = null
+      if (!win.isDestroyed() && !win.isVisible()) win.destroy()
+    }, IDLE_DESTROY_MS)
+  }
+  win.on('hide', arm)
+  win.on('show', stop)
+  win.on('closed', stop)
+  return arm
+}
+
+/* ------------------------------ Nhắc học khi chạy nền ------------------------------ */
+
+/**
+ * Renderer tự kiểm tra và hiện thông báo nhắc học (cần dữ liệu IndexedDB). Khi cửa sổ chính đã bị huỷ
+ * do ẩn lâu, main hẹn giờ tới giờ nhắc rồi tạo lại cửa sổ ẩn để renderer làm việc đó.
+ */
+let reminder: { enabled: boolean; time: string } = { enabled: false, time: '20:00' }
+let reminderTimer: NodeJS.Timeout | null = null
+
+function scheduleReminderWake(): void {
+  if (reminderTimer) clearTimeout(reminderTimer)
+  reminderTimer = null
+  const m = /^(\d{1,2}):(\d{2})$/.exec(reminder.time)
+  if (!reminder.enabled || !m) return
+  const now = new Date()
+  const at = new Date(now)
+  at.setHours(Number(m[1]), Number(m[2]), 5, 0)
+  if (at.getTime() <= now.getTime()) at.setDate(at.getDate() + 1)
+  reminderTimer = setTimeout(() => {
+    reminderTimer = null
+    if (!mainWindow) {
+      mainWindow = createWindow(false)
+    }
+    scheduleReminderWake()
+  }, at.getTime() - now.getTime())
+}
 
 /* ------------------------------ Tra nhanh toàn cục ------------------------------ */
 
@@ -62,6 +116,7 @@ function createQuickWindow(): BrowserWindow {
   win.on('closed', () => {
     if (quickWindow === win) quickWindow = null
   })
+  destroyWhenIdle(win)
   win.webContents.on('before-input-event', (event, input) => {
     if (input.type === 'keyDown' && input.key === 'F12' && isDev) {
       win.webContents.openDevTools({ mode: 'detach' })
@@ -143,17 +198,22 @@ function createWindow(showOnReady = true): BrowserWindow {
       sandbox: true,
       contextIsolation: true,
       nodeIntegration: false,
-      spellcheck: false
+      spellcheck: false,
+      v8CacheOptions: 'bypassHeatCheck'
     }
   })
 
+  const armIdle = destroyWhenIdle(win)
   if (showOnReady) win.once('ready-to-show', () => win.show())
+  else armIdle()
 
   win.on('close', (event) => {
     if (closeToTray && !isQuitting) {
       event.preventDefault()
       win.hide()
+      return
     }
+    userClosedMain = true
   })
   win.on('closed', () => {
     if (mainWindow === win) mainWindow = null
@@ -226,6 +286,11 @@ function registerIpc(): void {
   ipcMain.handle('app:setCloseToTray', (_e, value: unknown) => {
     closeToTray = value === true
   })
+  ipcMain.handle('app:setReminder', (_e, value: unknown) => {
+    const v = (value ?? {}) as { enabled?: unknown; time?: unknown }
+    reminder = { enabled: v.enabled === true, time: typeof v.time === 'string' ? v.time : '20:00' }
+    scheduleReminderWake()
+  })
   ipcMain.handle('app:setLaunchAtLogin', (_e, value: unknown) => {
     // Bản dev chạy bằng electron.exe — không đăng ký để khỏi khởi động nhầm
     if (isDev) return false
@@ -257,6 +322,7 @@ if (!gotLock) {
   app.on('will-quit', () => globalShortcut.unregisterAll())
 
   app.on('window-all-closed', () => {
-    if (process.platform !== 'darwin') app.quit()
+    // Cửa sổ bị huỷ do ẩn lâu: app vẫn chạy dưới khay
+    if (process.platform !== 'darwin' && (userClosedMain || isQuitting)) app.quit()
   })
 }

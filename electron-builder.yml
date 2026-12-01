@@ -7,6 +7,12 @@ files:
   - 'out/**/*'
   - 'package.json'
   - '!node_modules/**/*'
+  - '!**/*.map'
+# Chỉ giữ ngôn ngữ giao diện Chromium cần dùng (bỏ ~50 file .pak ≈ 47 MB)
+electronLanguages:
+  - vi
+  - en-US
+compression: maximum
 asarUnpack:
   - resources/**
 win:

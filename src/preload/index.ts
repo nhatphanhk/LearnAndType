@@ -6,6 +6,8 @@ const api = {
   /** Hiện cửa sổ chính, tùy chọn chuyển tới `route` (ví dụ "/review"). */
   focus: (route?: string): Promise<void> => ipcRenderer.invoke('app:focus', route),
   setCloseToTray: (value: boolean): Promise<void> => ipcRenderer.invoke('app:setCloseToTray', value),
+  /** Báo giờ nhắc học cho main (để đánh thức app khi cửa sổ đã bị huỷ do ẩn lâu). */
+  setReminder: (value: { enabled: boolean; time: string }): Promise<void> => ipcRenderer.invoke('app:setReminder', value),
   /** Trả về trạng thái thực tế sau khi đặt (bản dev luôn false). */
   setLaunchAtLogin: (value: boolean): Promise<boolean> => ipcRenderer.invoke('app:setLaunchAtLogin', value),
   /** Đăng ký phím tắt tra nhanh (rỗng = tắt). Trả về false nếu phím đã bị chiếm hoặc không hợp lệ. */

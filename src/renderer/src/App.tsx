@@ -1,9 +1,9 @@
-import { useEffect, useState, type ReactNode } from 'react'
+import { lazy, Suspense, useEffect, useState, type ReactNode } from 'react'
 import { HashRouter, NavLink, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { db } from './db/schema'
-import { ensureSeed, resetCopyOnlyProgress } from './db/repo'
-import { syncBuiltinTexts } from './db/textRepo'
+import { ensureSeed, getMeta, resetCopyOnlyProgress } from './db/repo'
+import { syncBuiltinTexts, TEXTS_META_KEY } from './db/textRepo'
 import { ensureSampleNotes } from './db/noteRepo'
 import { loadTextSets } from './data/texts'
 import { useSettings } from './store/settingsStore'
@@ -11,24 +11,46 @@ import { useNow } from './hooks/useData'
 import { Toaster } from './components/Toast'
 import { useDesktopBridge, useReminder } from './hooks/useReminder'
 import { cx } from './components/ui'
-import Dashboard from './pages/Dashboard'
-import Topics from './pages/Topics'
-import TopicDetail from './pages/TopicDetail'
-import TextTyping from './pages/TextTyping'
-import Practice from './pages/Practice'
-import Review from './pages/Review'
-import Stats from './pages/Stats'
-import Manage from './pages/Manage'
-import SettingsPage from './pages/Settings'
-import QuickLookup from './pages/QuickLookup'
-import Games from './pages/Games'
-import Achievements from './pages/Achievements'
-import Packs from './pages/Packs'
-import Texts from './pages/Texts'
-import TextPractice from './pages/TextPractice'
-import Notes from './pages/Notes'
-import Browse from './pages/Browse'
 import { useAchievementWatcher } from './hooks/useGamification'
+
+// Mỗi trang là một chunk riêng: chỉ tải khi mở trang (khởi động nhẹ hơn, ít RAM hơn)
+const Dashboard = lazy(() => import('./pages/Dashboard'))
+const Topics = lazy(() => import('./pages/Topics'))
+const TopicDetail = lazy(() => import('./pages/TopicDetail'))
+const TextTyping = lazy(() => import('./pages/TextTyping'))
+const Practice = lazy(() => import('./pages/Practice'))
+const Review = lazy(() => import('./pages/Review'))
+const Stats = lazy(() => import('./pages/Stats'))
+const Manage = lazy(() => import('./pages/Manage'))
+const QuickLookup = lazy(() => import('./pages/QuickLookup'))
+const Games = lazy(() => import('./pages/Games'))
+const Achievements = lazy(() => import('./pages/Achievements'))
+const Packs = lazy(() => import('./pages/Packs'))
+const Texts = lazy(() => import('./pages/Texts'))
+const TextPractice = lazy(() => import('./pages/TextPractice'))
+const Notes = lazy(() => import('./pages/Notes'))
+const Browse = lazy(() => import('./pages/Browse'))
+const SettingsPage = lazy(() => import('./pages/Settings'))
+
+function PageLoading(): ReactNode {
+  return <div className="flex h-full items-center justify-center py-20 text-sm text-slate-400">Đang tải…</div>
+}
+
+/** Mã băm nội dung câu & đoạn văn soạn sẵn, tính lúc build (xem electron.vite.config.mts). */
+const TEXTS_HASH: string | undefined = typeof __TEXTS_HASH__ === 'string' ? __TEXTS_HASH__ : undefined
+
+/** Đồng bộ câu & đoạn văn + sổ tay mẫu (chạy nền sau khi mở app; lỗi không chặn app). */
+async function syncBackgroundContent(): Promise<void> {
+  try {
+    // Nội dung không đổi thì khỏi tải 5 file JSON (~150 KB) mỗi lần mở
+    if (!TEXTS_HASH || (await getMeta<string | null>(TEXTS_META_KEY, null)) !== TEXTS_HASH) {
+      await syncBuiltinTexts(await loadTextSets(), Date.now(), TEXTS_HASH)
+    }
+    await ensureSampleNotes((await import('./data/sampleNotes')).SAMPLE_NOTES)
+  } catch (e) {
+    console.error(e)
+  }
+}
 
 function useThemeClass(): void {
   const theme = useSettings((s) => s.theme)
@@ -141,6 +163,7 @@ function Shell(): ReactNode {
       {!fullscreen && <Sidebar />}
       <main className={cx('min-w-0 flex-1 overflow-y-auto', !fullscreen && 'px-8 py-7')}>
         <div className={cx(!fullscreen && 'mx-auto max-w-6xl', fullscreen && 'h-full')}>
+          <Suspense fallback={<PageLoading />}>
           <Routes>
             <Route path="/" element={<Dashboard />} />
             <Route path="/topics" element={<Topics />} />
@@ -162,6 +185,7 @@ function Shell(): ReactNode {
             <Route path="/settings" element={<SettingsPage />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
+          </Suspense>
         </div>
       </main>
     </div>
@@ -173,17 +197,12 @@ export default function App(): ReactNode {
   const [state, setState] = useState<'loading' | 'ready' | { error: string }>('loading')
 
   useEffect(() => {
-    ensureSeed()
-      .then(resetCopyOnlyProgress)
-      .then(async () => {
-        // Câu & đoạn văn soạn sẵn + sổ tay mẫu: lỗi ở đây không chặn mở app
-        try {
-          await syncBuiltinTexts(await loadTextSets())
-          await ensureSampleNotes((await import('./data/sampleNotes')).SAMPLE_NOTES)
-        } catch (e) {
-          console.error(e)
-        }
+    // Popup tra nhanh chỉ cần dữ liệu từ vựng; việc đồng bộ khác để cửa sổ chính làm
+    const init = IS_QUICK_WINDOW ? ensureSeed() : ensureSeed().then(resetCopyOnlyProgress)
+    init
+      .then(() => {
         setState('ready')
+        if (!IS_QUICK_WINDOW) void syncBackgroundContent()
       })
       .catch((e: unknown) => setState({ error: e instanceof Error ? e.message : String(e) }))
   }, [])
@@ -205,7 +224,12 @@ export default function App(): ReactNode {
     )
   }
   // Popup tra nhanh: cửa sổ riêng, không có thanh bên và không chạy nhắc học / cầu nối
-  if (IS_QUICK_WINDOW) return <QuickLookup />
+  if (IS_QUICK_WINDOW)
+    return (
+      <Suspense fallback={<PageLoading />}>
+        <QuickLookup />
+      </Suspense>
+    )
   return (
     <HashRouter>
       <DesktopBridge />

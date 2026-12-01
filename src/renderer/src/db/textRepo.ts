@@ -11,8 +11,11 @@ export const TEXTS_META_KEY = 'textsBuild'
  * Ghi các bộ câu / đoạn văn soạn sẵn vào IndexedDB khi nội dung đổi (so mã băm).
  * Bài bị bỏ khỏi bộ thì xoá cùng tiến độ; bài giữ id thì giữ tiến độ.
  */
-export async function syncBuiltinTexts(sets: readonly TextSetFile[], now = Date.now()): Promise<boolean> {
-  const build = hashString(JSON.stringify(sets))
+export async function syncBuiltinTexts(
+  sets: readonly TextSetFile[],
+  now = Date.now(),
+  build: string | number = hashString(JSON.stringify(sets))
+): Promise<boolean> {
   const current = await db.meta.get(TEXTS_META_KEY)
   if (current?.value === build) return false
   const items = sets.flatMap((s) => textSetEntities(s, now))

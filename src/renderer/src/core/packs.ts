@@ -5,7 +5,7 @@
  * Id ổn định để cập nhật gói không mất tiến độ:
  *   chủ đề `pack-<packId>-<topicId>`, từ `pack-<packId>:<slug từ>` (không phụ thuộc chủ đề, nên đổi chủ đề vẫn giữ tiến độ).
  */
-import { slugify } from '@/data/builtin'
+import { slugify } from '@/core/slug'
 import type { Cefr, Topic, Word } from '@/types'
 
 export const PACK_APP = 'LearnAndType-pack'

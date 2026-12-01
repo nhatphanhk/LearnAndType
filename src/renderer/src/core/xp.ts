@@ -58,6 +58,64 @@ export function levelTitle(level: number): string {
   return 'Người mới'
 }
 
+/** Số liệu cộng dồn từ bảng lượt gõ — cập nhật tăng dần, không phải nạp cả bảng vào RAM. */
+export interface AttemptAgg {
+  /** Số dòng đã cộng và id lớn nhất đã thấy (để chỉ đọc phần mới). */
+  count: number
+  maxId: number
+  xp: number
+  choiceCorrect: number
+  drillCorrect: number
+  bestCorrectRun: number
+  /** Chuỗi đúng liên tiếp đang chạy ở cuối. */
+  run: number
+}
+
+export function emptyAttemptAgg(): AttemptAgg {
+  return { count: 0, maxId: 0, xp: 0, choiceCorrect: 0, drillCorrect: 0, bestCorrectRun: 0, run: 0 }
+}
+
+/** Cộng một lượt vào `agg` (sửa trực tiếp). Lượt phải đến theo thứ tự thời gian. */
+export function addAttemptToAgg(
+  agg: AttemptAgg,
+  a: Pick<Attempt, 'correct' | 'hinted' | 'mode'> & { id?: number }
+): AttemptAgg {
+  agg.count++
+  if (a.id !== undefined && a.id > agg.maxId) agg.maxId = a.id
+  agg.xp += attemptXp(a)
+  if (a.correct) {
+    if (a.mode === 'choice') agg.choiceCorrect++
+    else if (a.mode === 'family' || a.mode === 'synonym' || a.mode === 'collocation') agg.drillCorrect++
+  }
+  if (a.mode !== 'copy') {
+    agg.run = a.correct && !a.hinted ? agg.run + 1 : 0
+    if (agg.run > agg.bestCorrectRun) agg.bestCorrectRun = agg.run
+  }
+  return agg
+}
+
+export interface TextAttemptAgg {
+  count: number
+  maxId: number
+  xp: number
+  dictationCorrect: number
+}
+
+export function emptyTextAttemptAgg(): TextAttemptAgg {
+  return { count: 0, maxId: 0, xp: 0, dictationCorrect: 0 }
+}
+
+export function addTextAttemptToAgg(
+  agg: TextAttemptAgg,
+  a: Pick<TextAttempt, 'mode' | 'accuracy' | 'correct'> & { id?: number }
+): TextAttemptAgg {
+  agg.count++
+  if (a.id !== undefined && a.id > agg.maxId) agg.maxId = a.id
+  agg.xp += textAttemptXp(a)
+  if (a.mode === 'dictation' && a.correct) agg.dictationCorrect++
+  return agg
+}
+
 /** Chuỗi dài nhất các lượt kiểm tra (không phải Chép) đúng liên tiếp, không dùng gợi ý. */
 export function longestCorrectRun(attempts: readonly Pick<Attempt, 'correct' | 'hinted' | 'mode' | 'at'>[]): number {
   const sorted = attempts.filter((a) => a.mode !== 'copy').sort((x, y) => x.at - y.at)

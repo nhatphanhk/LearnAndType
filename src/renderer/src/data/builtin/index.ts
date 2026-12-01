@@ -19,6 +19,9 @@ import { city } from './city'
 import { technology } from './technology'
 import { routines } from './routines'
 import { BUILTIN_DEFINITIONS } from './definitions'
+import { slugify } from '@/core/slug'
+
+export { slugify }
 
 /** Tăng khi thay đổi dữ liệu có sẵn để app tự cập nhật lại khi khởi động. */
 export const BUILTIN_VERSION = 2
@@ -43,15 +46,6 @@ export const BUILTIN_TOPICS: BuiltinTopic[] = [
   technology,
   routines
 ]
-
-export function slugify(s: string): string {
-  return s
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-|-$/g, '')
-}
 
 export function builtinEntities(createdAt = 0): { topics: Topic[]; words: Word[] } {
   const topics: Topic[] = []

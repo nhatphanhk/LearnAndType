@@ -61,6 +61,12 @@ export function useDesktopBridge(): void {
     void window.api?.setLaunchAtLogin(launchAtLogin)
   }, [launchAtLogin])
 
+  const reminderEnabled = useSettings((s) => s.reminderEnabled)
+  const reminderTime = useSettings((s) => s.reminderTime)
+  useEffect(() => {
+    void window.api?.setReminder({ enabled: reminderEnabled, time: reminderTime })
+  }, [reminderEnabled, reminderTime])
+
   useEffect(() => window.api?.onNavigate((route) => navigate(route)), [navigate])
 
   const quickEnabled = useSettings((s) => s.quickLookupEnabled)
