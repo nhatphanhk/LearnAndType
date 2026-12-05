@@ -632,6 +632,8 @@ export interface BackupFile {
   textProgress?: TextProgress[]
   textAttempts?: TextAttempt[]
   notes?: Note[]
+  meetingAnswers?: Record<string, string>
+  learningSettings?: { srsAlgorithm: 'fsrs' | 'leitner'; dailyGoalWords: number; dailyGoalMinutes: number }
 }
 
 async function blobToDataUrl(blob: Blob): Promise<string> {
@@ -649,6 +651,7 @@ async function dataUrlToBlob(dataUrl: string): Promise<Blob> {
 }
 
 export async function exportBackup(now = Date.now()): Promise<BackupFile> {
+  const meeting = await db.meta.get('meeting-lesson:v1')
   const [texts, textProgress, textAttempts, notes] = await Promise.all([
     db.texts.filter((t) => !t.isBuiltIn).toArray(),
     db.textProgress.toArray(),
@@ -676,7 +679,8 @@ export async function exportBackup(now = Date.now()): Promise<BackupFile> {
     texts,
     textProgress,
     textAttempts,
-    notes
+    notes,
+    meetingAnswers: (meeting?.value as Record<string, string> | undefined) ?? {}
   }
 }
 
@@ -686,19 +690,26 @@ export function isBackupFile(x: unknown): x is BackupFile {
     !!b &&
     b.app === 'LearnAndType' &&
     b.version === 1 &&
+    Number.isFinite(b.exportedAt) &&
+    (b.learningSettings === undefined ||
+      (b.learningSettings !== null && ['fsrs', 'leitner'].includes(b.learningSettings.srsAlgorithm) &&
+        [b.learningSettings.dailyGoalWords, b.learningSettings.dailyGoalMinutes].every((value) => Number.isSafeInteger(value) && value >= 0))) &&
+    (b.meetingAnswers === undefined ||
+      (b.meetingAnswers !== null && typeof b.meetingAnswers === 'object' && !Array.isArray(b.meetingAnswers) &&
+        Object.entries(b.meetingAnswers).every(([key, value]) => ['0', '1', '2'].includes(key) && typeof value === 'string'))) &&
     [b.topics, b.words, b.images, b.progress, b.sessions, b.attempts].every(Array.isArray)
   )
 }
 
 /** Thay toàn bộ dữ liệu người dùng (chủ đề tự tạo + tiến độ) bằng bản sao lưu. */
-export async function importBackup(backup: BackupFile): Promise<void> {
+export async function importBackup(backup: BackupFile, recovery?: BackupFile): Promise<void> {
   if (!isBackupFile(backup)) throw new Error('File sao lưu không hợp lệ.')
   const images: StoredImage[] = await Promise.all(
     backup.images.map(async (i) => ({ id: i.id, mime: i.mime, blob: await dataUrlToBlob(i.dataUrl) }))
   )
   await db.transaction(
     'rw',
-    [db.topics, db.words, db.images, db.progress, db.sessions, db.attempts, db.texts, db.textProgress, db.textAttempts, db.notes],
+    [db.topics, db.words, db.images, db.progress, db.sessions, db.attempts, db.texts, db.textProgress, db.textAttempts, db.notes, db.meta],
     async () => {
     await db.topics.filter((t) => !t.isBuiltIn).delete()
     await db.words.filter((w) => !w.isBuiltIn).delete()
@@ -729,17 +740,22 @@ export async function importBackup(backup: BackupFile): Promise<void> {
       await db.notes.clear()
       await db.notes.bulkPut(backup.notes)
     }
+    if (backup.meetingAnswers !== undefined) {
+      await db.meta.put({ key: 'meeting-lesson:v1', value: backup.meetingAnswers })
+    }
+    if (recovery) await db.meta.put({ key: 'before-restore', value: recovery })
   })
 }
 
 export async function resetProgress(): Promise<void> {
-  await db.transaction('rw', [db.progress, db.sessions, db.attempts, db.textProgress, db.textAttempts], async () => {
+  await db.transaction('rw', [db.progress, db.sessions, db.attempts, db.textProgress, db.textAttempts, db.meta], async () => {
     await Promise.all([
       db.progress.clear(),
       db.sessions.clear(),
       db.attempts.clear(),
       db.textProgress.clear(),
-      db.textAttempts.clear()
+      db.textAttempts.clear(),
+      db.meta.delete('meeting-lesson:v1')
     ])
   })
 }

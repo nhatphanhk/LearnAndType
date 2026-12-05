@@ -4,6 +4,14 @@ declare global {
   interface Window {
     api?: {
       getVersion: () => Promise<string>
+      getUpdateState: () => Promise<{
+        phase: 'disabled' | 'idle' | 'checking' | 'current' | 'available' | 'downloading' | 'ready' | 'failed' | 'installing'
+        version?: string
+        percent?: number
+      }>
+      checkUpdate: () => Promise<void>
+      downloadUpdate: () => Promise<void>
+      installUpdate: () => Promise<void>
       platform: string
       focus: (route?: string) => Promise<void>
       setCloseToTray: (value: boolean) => Promise<void>

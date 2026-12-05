@@ -123,10 +123,8 @@ export function Reclassify({
   const [rows, setRows] = useState<Record<string, Row>>(() => Object.fromEntries(words.map((w) => [w.id, { checked: true }])))
   const [busy, setBusy] = useState(false)
   const apiKey = useSettings((s) => s.geminiApiKey)
-  const aiAuto = useSettings((s) => s.aiClassify)
   const [aiBusy, setAiBusy] = useState(0)
   const aiAbortRef = useRef<AbortController | null>(null)
-  const aiTriedRef = useRef(new Set<string>())
   useEffect(() => () => aiAbortRef.current?.abort(), [])
 
   const row = (w: Word): Row => rows[w.id] ?? { checked: true }
@@ -158,11 +156,9 @@ export function Reclassify({
   /* ------------------------------ AI (Gemini) ------------------------------ */
 
   const aiPending = ready ? words.filter((w) => !row(w).manual && !(row(w).ai && options.has(row(w).ai!)) && suggest(w) === KEEP) : []
-  const aiPendingKey = aiPending.map((w) => w.id).join(',')
 
   const runAi = async (list: readonly Word[]): Promise<void> => {
     if (!list.length || !apiKey) return
-    list.forEach((w) => aiTriedRef.current.add(w.id))
     aiAbortRef.current?.abort()
     const ctrl = new AbortController()
     aiAbortRef.current = ctrl
@@ -194,12 +190,6 @@ export function Reclassify({
       }
     }
   }
-
-  useEffect(() => {
-    if (!ready || !apiKey || !aiAuto || aiBusy) return
-    const todo = aiPending.filter((w) => !aiTriedRef.current.has(w.id))
-    if (todo.length) void runAi(todo)
-  }, [ready, apiKey, aiAuto, aiBusy, aiPendingKey]) // eslint-disable-line react-hooks/exhaustive-deps
 
   /* ------------------------- Áp dụng phân loại từ file ------------------------- */
 

@@ -2,6 +2,10 @@ import { contextBridge, ipcRenderer } from 'electron'
 
 const api = {
   getVersion: (): Promise<string> => ipcRenderer.invoke('app:version'),
+  getUpdateState: () => ipcRenderer.invoke('updates:state'),
+  checkUpdate: (): Promise<void> => ipcRenderer.invoke('updates:check'),
+  downloadUpdate: (): Promise<void> => ipcRenderer.invoke('updates:download'),
+  installUpdate: (): Promise<void> => ipcRenderer.invoke('updates:install'),
   platform: process.platform,
   /** Hiện cửa sổ chính, tùy chọn chuyển tới `route` (ví dụ "/review"). */
   focus: (route?: string): Promise<void> => ipcRenderer.invoke('app:focus', route),

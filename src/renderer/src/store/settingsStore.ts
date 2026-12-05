@@ -16,8 +16,6 @@ export interface Settings {
   soundEffects: boolean
   /** Gemini API key (chỉ lưu trên máy này) — AI phân loại từ không đoán được chủ đề. */
   geminiApiKey: string
-  /** Tự gọi AI khi nhập & phân loại (nếu có key). */
-  aiClassify: boolean
   /** Mục tiêu mỗi ngày: số lượt gõ (0 = tắt). */
   dailyGoalWords: number
   /** Mục tiêu mỗi ngày: số phút gõ (0 = tắt). */
@@ -49,7 +47,6 @@ export const DEFAULT_SETTINGS: Settings = {
   caseSensitive: false,
   soundEffects: true,
   geminiApiKey: '',
-  aiClassify: true,
   dailyGoalWords: 20,
   dailyGoalMinutes: 0,
   reminderEnabled: false,

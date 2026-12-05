@@ -297,7 +297,9 @@ describe('sao lưu / khôi phục', () => {
     const sid = await startSession('copy', 'food', NOW)
     await recordAttempt({ sessionId: sid, word, mode: 'copy', correct: true, hinted: false, errors: 0, durationMs: 1 }, NOW)
 
+    await db.meta.put({ key: 'meeting-lesson:v1', value: { '0': 'two thirty in the afternoon' } })
     const backup = JSON.parse(JSON.stringify(await exportBackup(NOW)))
+    await db.meta.delete('meeting-lesson:v1')
     expect(backup.images[0].dataUrl).toMatch(/^data:image\/png;base64,/)
 
     await deleteTopic(tid)
@@ -305,6 +307,7 @@ describe('sao lưu / khôi phục', () => {
     expect(await db.progress.count()).toBe(0)
 
     await importBackup(backup)
+    expect((await db.meta.get('meeting-lesson:v1'))?.value).toEqual({ '0': 'two thirty in the afternoon' })
     expect(await db.topics.get(tid)).toBeDefined()
     expect(await db.words.where('topicId').equals(tid).count()).toBe(1)
     expect(await db.progress.get('food:rice')).toBeDefined()

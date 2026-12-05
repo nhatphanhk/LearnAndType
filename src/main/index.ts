@@ -1,5 +1,6 @@
 import { join } from 'node:path'
 import { app, BrowserWindow, clipboard, globalShortcut, ipcMain, Menu, screen, shell, Tray } from 'electron'
+import { registerUpdates } from './updates'
 // Icon riêng của app (thay icon Electron mặc định trên cửa sổ/taskbar, cả khi chạy dev)
 import iconIco from '../../build/icon.ico?asset'
 import iconPng from '../../build/icon.png?asset'
@@ -313,6 +314,7 @@ if (!gotLock) {
     app.setAppUserModelId('com.learnandtype.app')
     Menu.setApplicationMenu(null)
     registerIpc()
+    registerUpdates(() => { isQuitting = true }, () => showMain('/settings'))
     createTray()
     mainWindow = createWindow(!startHidden)
 

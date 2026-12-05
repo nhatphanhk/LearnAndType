@@ -1,5 +1,15 @@
 # LearnAndType
 
+## Bài luyện Đổi lịch họp
+
+Mở bài từ trang Tổng quan hoặc **Câu & đoạn văn**. Bài gồm nghe lời nhắn, đọc email và viết tin nhắn xác nhận. Phần nghe dùng giọng tiếng Anh đã cài trên Windows. Các câu trả lời lưu trên máy và đi cùng tệp sao lưu JSON.
+
+## Cập nhật Windows
+
+Bản cài 0.1.0 cần cài đè bằng bộ cài 0.2.0 một lần để có mục **Cài đặt → Cập nhật ứng dụng**. Từ 0.2.0, ứng dụng kiểm tra bản ổn định trên GitHub Releases. Người dùng chọn tải và chọn thời điểm khởi động lại để cài.
+
+Khi đẩy tag ổn định trùng phiên bản trong `package.json`, workflow tạo bản phát hành nháp với bộ cài NSIS, blockmap và `latest.yml`. Giữ ba tệp của cùng một lượt build khi công bố bản phát hành. Quy trình cập nhật dùng bản đã công bố trên GitHub Releases.
+
 Học từ vựng tiếng Anh theo chủ đề thông qua luyện gõ. Ứng dụng desktop (Electron) — mỗi lần gõ **một từ**, kèm **nghĩa tiếng Việt, phiên âm, hình ảnh** và **phát âm**, có **theo dõi tiến độ** và **ôn tập lặp lại ngắt quãng**.
 
 ## Tính năng

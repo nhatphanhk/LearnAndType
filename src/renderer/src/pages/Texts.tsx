@@ -121,6 +121,12 @@ export default function Texts(): ReactNode {
         }
       />
 
+      <Card className="mb-4">
+        <h2 className="font-semibold">Đổi lịch họp</h2>
+        <p className="my-2 text-sm text-slate-500">Nghe lời nhắn, đọc email và viết tin nhắn xác nhận lịch mới.</p>
+        <Button onClick={() => navigate('/reading/meeting')}>Mở bài luyện</Button>
+      </Card>
+
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         <StatTile label="Tổng số bài" value={texts.length} icon="📚" />
         <StatTile label="Đoạn văn" value={texts.filter((t) => t.kind === 'passage').length} icon="📖" />

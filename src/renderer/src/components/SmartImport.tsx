@@ -183,11 +183,9 @@ export function SmartImport({
     []
   )
   const apiKey = useSettings((s) => s.geminiApiKey)
-  const aiAuto = useSettings((s) => s.aiClassify)
   /** Số từ đang gửi cho AI (0 = không chạy). */
   const [aiBusy, setAiBusy] = useState(0)
   const aiAbortRef = useRef<AbortController | null>(null)
-  const aiTriedRef = useRef(new Set<string>())
 
   const topics = useTopics() ?? NO_TOPICS
   const allWords = useWords() ?? NO_WORDS
@@ -203,7 +201,6 @@ export function SmartImport({
   )
   // Bảng chủ đề WordNet (offline, ~1 MB) — tải khi mở hộp nhập; chưa tải xong thì phân loại như cũ
   const [wordnet, setWordnet] = useState<WordnetTopics | undefined>()
-  const [wordnetDone, setWordnetDone] = useState(false)
   // Bảng từ của gói TOEIC / IELTS: từ không đoán được chủ đề mẫu → xếp vào chủ đề thi thay vì "Từ vựng khác"
   const [exam, setExam] = useState<ExamIndex | undefined>()
   useEffect(() => {
@@ -211,7 +208,7 @@ export function SmartImport({
     void Promise.allSettled([
       loadWordnetTopics().then((m) => alive && setWordnet(m)),
       loadExamIndex().then((m) => alive && setExam(m))
-    ]).finally(() => alive && setWordnetDone(true))
+    ])
     return () => {
       alive = false
     }
@@ -271,7 +268,6 @@ export function SmartImport({
 
   /* ------------------------- AI phân loại (Gemini) ------------------------- */
 
-  const aiSig = (r: ReviewRow): string => `${r.data.word.trim().toLowerCase()}\u0001${r.data.meaningVi.trim()}`
   // Từ bộ phân loại offline không đoán được (sẽ rơi vào chủ đề dự phòng)
   const aiPending = classifyOn
     ? rows.filter(
@@ -284,11 +280,9 @@ export function SmartImport({
           suggestionOf(r).reason === 'fallback'
       )
     : []
-  const aiPendingKey = aiPending.map(aiSig).join('\u0002')
 
   const runAi = async (list: readonly ReviewRow[]): Promise<void> => {
     if (list.length === 0 || !apiKey) return
-    list.forEach((r) => aiTriedRef.current.add(aiSig(r)))
     // Chủ đề AI được chọn: mọi chủ đề trừ chủ đề dự phòng
     const topicsForAi = [...options.values()]
       .filter((o) => o.key !== fallbackKey)
@@ -323,14 +317,6 @@ export function SmartImport({
       }
     }
   }
-
-  // Tự gọi AI sau khi tra từ xong (mỗi từ một lần; bấm nút để thử lại)
-  useEffect(() => {
-    // Chờ WordNet tải xong, để chỉ gửi cho AI những từ offline thật sự không đoán được
-    if (step !== 'review' || !apiKey || !aiAuto || progress || aiBusy || !wordnetDone) return
-    const todo = aiPending.filter((r) => !aiTriedRef.current.has(aiSig(r)))
-    if (todo.length) void runAi(todo)
-  }, [step, apiKey, aiAuto, progress, aiBusy, aiPendingKey, wordnetDone]) // eslint-disable-line react-hooks/exhaustive-deps
 
   /* --------------------------------- Tra từ --------------------------------- */
 

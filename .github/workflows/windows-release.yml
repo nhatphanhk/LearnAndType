@@ -1,0 +1,42 @@
+name: Windows release draft
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Verify release tag
+        shell: pwsh
+        run: |
+          $version = (Get-Content package.json -Raw | ConvertFrom-Json).version
+          if ($env:GITHUB_REF_NAME -ne "v$version" -or $version -notmatch '^\d+\.\d+\.\d+$') {
+            throw 'Release tag must match the stable version in package.json.'
+          }
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build:win -- --publish never
+      - name: Create draft with update assets
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $version = (Get-Content package.json -Raw | ConvertFrom-Json).version
+          $installer = "dist/LearnAndType-Setup-$version.exe"
+          $assets = @($installer, "$installer.blockmap", 'dist/latest.yml')
+          foreach ($asset in $assets) {
+            if (-not (Test-Path -LiteralPath $asset -PathType Leaf)) { throw "Missing $asset" }
+          }
+          gh release create $env:GITHUB_REF_NAME @assets --draft --verify-tag --generate-notes

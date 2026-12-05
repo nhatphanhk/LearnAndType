@@ -7,6 +7,48 @@ import { toast } from '@/components/Toast'
 import { Button, Card, Field, PageHeader, Toggle, cx, inputCls } from '@/components/ui'
 import { dateStamp, downloadText, pickFile } from '@/download'
 import { geminiErrorMessage, testGeminiKey } from '@/core/gemini'
+import { db } from '@/db/schema'
+import { useLiveQuery } from 'dexie-react-hooks'
+
+function UpdateSettings(): ReactNode {
+  const api = window.api
+  const [status, setStatus] = useState<Awaited<ReturnType<NonNullable<Window['api']>['getUpdateState']>>>()
+  useEffect(() => {
+    if (!api) return
+    let active = true
+    const refresh = (): void => {
+      void api.getUpdateState().then((next) => { if (active) setStatus(next) }).catch(() => undefined)
+    }
+    refresh()
+    const timer = window.setInterval(refresh, 1000)
+    return () => { active = false; window.clearInterval(timer) }
+  }, [api])
+  if (!api || !status) return null
+  const labels = {
+    disabled: 'Có thể cập nhật từ bản Windows đã cài.',
+    idle: 'Sẵn sàng kiểm tra phiên bản mới.',
+    checking: 'Đang kiểm tra…',
+    current: 'Bạn đang dùng phiên bản mới nhất.',
+    available: `Có phiên bản ${status.version}.`,
+    downloading: `Đang tải bản cập nhật… ${Math.round(status.percent ?? 0)}%`,
+    ready: `Phiên bản ${status.version} đã tải xong.`,
+    failed: 'Không thể cập nhật. Kiểm tra kết nối rồi thử lại.',
+    installing: 'Đang mở trình cài đặt…'
+  }
+  return (
+    <Card className="mt-6">
+      <h2 className="font-semibold">Cập nhật ứng dụng</h2>
+      <p role="status" className="my-2 text-sm text-slate-500">{labels[status.phase]}</p>
+      {['idle', 'current', 'failed'].includes(status.phase) && <Button onClick={() => void api.checkUpdate()}>Kiểm tra cập nhật</Button>}
+      {status.phase === 'available' && <Button onClick={() => void api.downloadUpdate()}>Tải bản cập nhật</Button>}
+      {status.phase === 'ready' && (
+        <Button onClick={() => {
+          if (window.confirm('Cài đặt sẽ đóng LearnAndType. Hãy lưu bài đang làm trước khi tiếp tục.')) void api.installUpdate()
+        }}>Khởi động lại để cài</Button>
+      )}
+    </Card>
+  )
+}
 
 const THEMES: { value: ThemeSetting; label: string }[] = [
   { value: 'system', label: '🖥️ Theo hệ thống' },
@@ -16,7 +58,6 @@ const THEMES: { value: ThemeSetting; label: string }[] = [
 
 function AiSettings(): ReactNode {
   const apiKey = useSettings((s) => s.geminiApiKey)
-  const aiClassify = useSettings((s) => s.aiClassify)
   const set = useSettings((s) => s.set)
   const [draft, setDraft] = useState(apiKey)
   const [show, setShow] = useState(false)
@@ -46,7 +87,7 @@ function AiSettings(): ReactNode {
     <Card className="mt-6">
       <h2 className="font-semibold">🤖 Phân loại bằng AI (Gemini)</h2>
       <p className="mt-1 text-sm text-slate-500">
-        Khi nhập & phân loại, những từ app không tự đoán được chủ đề sẽ được gửi cho Gemini (từ tiếng Anh, nghĩa tiếng Việt và
+        Khi bạn bấm Phân loại bằng AI, app gửi những từ chưa đoán được chủ đề cho Gemini (từ tiếng Anh, nghĩa tiếng Việt và
         tên các chủ đề) để chọn chủ đề phù hợp. Key chỉ lưu trên máy này và không nằm trong file sao lưu. Lấy key miễn phí tại
         Google AI Studio.
       </p>
@@ -71,14 +112,6 @@ function AiSettings(): ReactNode {
           </Button>
         </div>
       </Field>
-      <Toggle
-        checked={aiClassify}
-        onChange={(v) => set({ aiClassify: v })}
-        label="Tự động phân loại bằng AI khi nhập"
-        description={
-          apiKey ? 'Tắt thì vẫn có nút "🤖 Phân loại bằng AI" trong bảng xem lại.' : 'Cần nhập API key ở trên.'
-        }
-      />
     </Card>
   )
 }
@@ -253,29 +286,58 @@ export default function SettingsPage(): ReactNode {
       .catch(() => undefined)
   }, [])
 
+  const lastBackup = useLiveQuery(async () => (await db.meta.get('last-backup'))?.value as number | undefined)
+  const recoveryAvailable = useLiveQuery(async () => Boolean(await db.meta.get('before-restore')))
+  const [backupBusy, setBackupBusy] = useState(false)
+
+  const createBackup = async () => {
+    const { srsAlgorithm, dailyGoalWords, dailyGoalMinutes } = useSettings.getState()
+    return { ...await exportBackup(), learningSettings: { srsAlgorithm, dailyGoalWords, dailyGoalMinutes } }
+  }
+
   const onExport = async (): Promise<void> => {
-    const data = await exportBackup()
-    downloadText(`learnandtype-backup-${dateStamp()}.json`, JSON.stringify(data), 'application/json')
-    toast.success('Đã tạo file sao lưu.')
+    setBackupBusy(true)
+    try {
+      const data = await createBackup()
+      downloadText(`learnandtype-backup-${dateStamp()}.json`, JSON.stringify(data), 'application/json')
+      await db.meta.put({ key: 'last-backup', value: data.exportedAt })
+      toast.success('Đã tạo file sao lưu.')
+    } catch {
+      toast.error('Không tạo được bản sao lưu.')
+    } finally {
+      setBackupBusy(false)
+    }
   }
 
   const onImport = async (): Promise<void> => {
-    const file = await pickFile('.json,application/json')
-    if (!file) return
+    setBackupBusy(true)
     try {
+      const file = await pickFile('.json,application/json')
+      if (!file) return
       const data: unknown = JSON.parse(await file.text())
       if (!isBackupFile(data)) throw new Error('File không phải bản sao lưu của LearnAndType.')
       if (
         !window.confirm(
-          'Khôi phục sẽ THAY THẾ toàn bộ tiến độ học và chủ đề tự tạo hiện tại bằng dữ liệu trong file. Tiếp tục?'
+          `Bản sao lưu ngày ${new Date(data.exportedAt).toLocaleString('vi-VN')}. Khôi phục sẽ thay thế dữ liệu học hiện tại. Tiếp tục?`
         )
       )
         return
-      await importBackup(data)
+      await importBackup(data, await createBackup())
+      if (data.learningSettings) {
+        const { srsAlgorithm, dailyGoalWords, dailyGoalMinutes } = data.learningSettings
+        useSettings.getState().set({ srsAlgorithm, dailyGoalWords, dailyGoalMinutes })
+      }
       toast.success('Đã khôi phục dữ liệu.')
     } catch (e) {
       toast.error(`Không khôi phục được: ${e instanceof Error ? e.message : String(e)}`)
+    } finally {
+      setBackupBusy(false)
     }
+  }
+
+  const exportRecovery = async (): Promise<void> => {
+    const recovery = await db.meta.get('before-restore')
+    if (recovery) downloadText(`learnandtype-before-restore-${dateStamp()}.json`, JSON.stringify(recovery.value), 'application/json')
   }
 
   const onReset = async (): Promise<void> => {
@@ -428,6 +490,7 @@ export default function SettingsPage(): ReactNode {
       </Card>
 
       <AiSettings />
+      <UpdateSettings />
 
       <Card className="mt-6">
         <h2 className="font-semibold">Dữ liệu</h2>
@@ -435,12 +498,14 @@ export default function SettingsPage(): ReactNode {
           Tiến độ được lưu trên máy này. Hãy sao lưu định kỳ hoặc khi chuyển sang máy khác.
         </p>
         <div className="mt-4 flex flex-wrap gap-2">
-          <Button onClick={() => void onExport()}>⬇️ Sao lưu dữ liệu (.json)</Button>
-          <Button onClick={() => void onImport()}>⬆️ Khôi phục từ file</Button>
+          <Button disabled={backupBusy} onClick={() => void onExport()}>⬇️ Sao lưu dữ liệu (.json)</Button>
+          <Button disabled={backupBusy} onClick={() => void onImport()}>⬆️ Khôi phục từ file</Button>
+          {recoveryAvailable && <Button disabled={backupBusy} onClick={() => void exportRecovery()}>Tải bản sao trước khi khôi phục</Button>}
           <Button variant="danger" onClick={() => void onReset()}>
             Đặt lại tiến độ học
           </Button>
         </div>
+        {lastBackup && <p className="mt-2 text-sm text-slate-500">Sao lưu gần nhất: {new Date(lastBackup).toLocaleString('vi-VN')}</p>}
       </Card>
 
       <div className="mt-6 flex items-center justify-between text-sm text-slate-500">

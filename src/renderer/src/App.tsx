@@ -28,6 +28,7 @@ const Achievements = lazy(() => import('./pages/Achievements'))
 const Packs = lazy(() => import('./pages/Packs'))
 const Texts = lazy(() => import('./pages/Texts'))
 const TextPractice = lazy(() => import('./pages/TextPractice'))
+const MeetingLesson = lazy(() => import('./pages/MeetingLesson'))
 const Notes = lazy(() => import('./pages/Notes'))
 const Browse = lazy(() => import('./pages/Browse'))
 const SettingsPage = lazy(() => import('./pages/Settings'))
@@ -174,6 +175,7 @@ function Shell(): ReactNode {
             <Route path="/practice" element={<Practice />} />
             <Route path="/reading" element={<Texts />} />
             <Route path="/reading/practice" element={<TextPractice />} />
+            <Route path="/reading/meeting" element={<MeetingLesson />} />
             <Route path="/notes" element={<Notes />} />
             <Route path="/notes/:id" element={<Notes />} />
             <Route path="/review" element={<Review />} />

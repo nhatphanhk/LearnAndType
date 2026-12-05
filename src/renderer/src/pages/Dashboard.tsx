@@ -82,6 +82,13 @@ export default function Dashboard(): ReactNode {
   return (
     <div>
       <PageHeader title={`${greeting(now)}! 👋`} subtitle="Mỗi ngày gõ một ít, từ vựng sẽ nhớ lâu hơn." />
+      <Card className="mb-4 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 className="font-semibold">Đổi lịch họp</h2>
+          <p className="text-sm text-slate-500">Nghe lời nhắn, đọc email và viết tin nhắn xác nhận.</p>
+        </div>
+        <Button onClick={() => navigate('/reading/meeting')}>Luyện nghe, đọc và viết</Button>
+      </Card>
 
       {lastWeek && lastWeek.week.sessions > 0 && weeklySeen !== undefined && weeklySeen !== dayKey(thisWeek) && (
         <Card className="mb-4 border-indigo-200 bg-indigo-50/60 dark:border-indigo-900 dark:bg-indigo-950/40">
